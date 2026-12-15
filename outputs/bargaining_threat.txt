@@ -1,0 +1,11 @@
+2,601 pure pairs passed the feasibility, dominance and bargaining checks.
+Highest rank 1: truncated equilibrium (1,1), gap to supremum against geometric rival 1/8.
+Highest rank 2: truncated equilibrium (2,2), gap to supremum against geometric rival 1/16.
+Highest rank 4: truncated equilibrium (4,4), gap to supremum against geometric rival 1/64.
+Highest rank 8: truncated equilibrium (8,8), gap to supremum against geometric rival 1/1024.
+Highest rank 16: truncated equilibrium (16,16), gap to supremum against geometric rival 1/262144.
+Highest rank 32: truncated equilibrium (32,32), gap to supremum against geometric rival 1/17179869184.
+At limiting rank (0,0), next positive rank improves by 1/12
+Corner example: 231 tested mixtures have supporting gradients.
+Canonical re-encoding: gain = 3b/8, discriminant = -6b.
+Supplementary checks passed.

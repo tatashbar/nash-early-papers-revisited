@@ -1,0 +1,10 @@
+n=2, denominator=50, sorted profiles=1326, attaining own-spread bound=26
+n=4, denominator=24, sorted profiles=20475, attaining own-spread bound=13
+n=6, denominator=16, sorted profiles=74613, attaining own-spread bound=9
+n=8, denominator=10, sorted profiles=43758, attaining own-spread bound=6
+n=10, denominator=9, sorted profiles=92378, attaining own-spread bound=5
+n=12, denominator=6, sorted profiles=18564, attaining own-spread bound=4
+n=14, denominator=5, sorted profiles=11628, attaining own-spread bound=3
+n=20, denominator=4, sorted profiles=10626, attaining own-spread bound=3
+Total profiles 273368
+All four inequalities and equality checks passed.

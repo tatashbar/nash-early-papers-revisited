@@ -1,0 +1,8 @@
+'Original.kakutani_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.cell_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.chord_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.toAnti_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.fixed_of_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.hemisphere_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Original.from_degree_to_kakutani' depends on axioms: [propext, Classical.choice, Quot.sound]

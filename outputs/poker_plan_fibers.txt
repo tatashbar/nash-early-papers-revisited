@@ -1,0 +1,10 @@
+Seat 1 best plans 9 strict losses 247 class sizes [(0, 1), (2, 8)]
+Seat 2 best plans 25 strict losses 231 class sizes [(0, 1), (1, 4), (2, 4), (3, 16)]
+Seat 3 best plans 2 strict losses 254 class sizes [(2, 1), (3, 1)]
+Payoff comparisons for unused-bit changes 57344
+Fiber dimensions [7, 22, 0] sum 29
+Seat II vertices by endpoint t=0,e [16, 64]
+Vertex counts [8, 80, 1] product 640
+64 pure-corner gain tests passed. Behavior Jacobian rank 4.
+Determinant in delta,epsilon of gains for alpha,eta is 4(5+alpha).
+All exact checks passed. The all-boundary exclusion is a written proof.

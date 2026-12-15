@@ -1,0 +1,24 @@
+02: 13 compatible rectangles tested, crossed regret 3/4
+03: every proper subset of suppliers can be combined, n=3..10
+04: k=256, r=8, bonus 1/1000, minimum independent gain 15859/16000
+05: pure saddle but not strongly solvable
+06: coarsening after duplication can change the prediction by nearly one
+07: example 1 (9/16,7/17)
+07: example 2 (0,0)
+07: example 3 (0,0) (1/2,1/2) (1,1)
+07: example 4 all
+07: example 5 (0,0) (1/4,3/8) (1,1)
+07: example 6 (0,0) (1,1)
+09: continuous regret infimum, grid lower bound, n 2 0.1250000
+09: continuous regret infimum, grid lower bound, n 4 0.1731596
+09: continuous regret infimum, grid lower bound, n 10 0.2409185
+09: continuous regret infimum, grid lower bound, n 30 0.3168765
+09: continuous regret infimum, grid lower bound, n 100 0.3824556
+09: clipped predictions verified at sampled points
+10: regret = product, distance = minimum, example exponents 2,3,6,12
+11: actual independent payoff from switching 1/2 vs 1/3
+12: entry threat loses after entry. 13: strict dominant defection, loss tends to 1
+14: cycle [(0, 0), (0, 1), (1, 1), (1, 0)] time-average regret 1/4
+15: observed payoff 1/3, identified gain [0,2/3] attained by hidden payoffs 0 and 1
+16: proposer difference 1-2/k verified
+All checks passed. Ranks 1 and 8 have separate programs.

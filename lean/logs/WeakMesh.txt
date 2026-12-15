@@ -1,0 +1,21 @@
+'NashMesh.game_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.secant_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.interpolant_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.dominant_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.max_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.persistent_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.spurious_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NashMesh.mixed_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshTest.preserves_facet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshTest.facet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshTest.edge_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeshTest.edge_sq_le {x y z u v w E : ℝ} (hp : MeshTest.Facet x y z) (hq : MeshTest.Facet u v w)
+  (he₁ : |MeshTest.midpointError MeshTest.A x u| ≤ E) (he₃ : |MeshTest.midpointError MeshTest.C z w| ≤ E) :
+  (x - u) ^ 2 + (y - v) ^ 2 + (z - w) ^ 2 ≤ 48 * E
+NashMesh.interpolant_fixed_iff (F : ℝ → ℝ → ℝ × ℝ) (center : ∀ (p : ℝ), 0 ≤ p → p ≤ 1 → F p (1 / 2) = NashMesh.secant p)
+  (above : ∀ (p q : ℝ), 0 ≤ p → p ≤ 1 → 1 / 2 < q → q ≤ 1 → p < (F p q).1 ∨ p = 1 ∧ (F p q).2 < q)
+  (below : ∀ (p q : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ q → q < 1 / 2 → (F p q).1 < p ∨ p = 0 ∧ q < (F p q).2) {p q : ℝ}
+  (hp : 0 ≤ p) (hp' : p ≤ 1) (hq : 0 ≤ q) (hq' : q ≤ 1) : F p q = (p, q) ↔ p = 2 / 5 ∧ q = 1 / 2
+NashMesh.game_fixed_iff {p q : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hq : 0 ≤ q) (hq' : q ≤ 1) :
+  NashMesh.game p q = (p, q) ↔ p = 1 / 3 ∧ q = 1 / 2

@@ -1,0 +1,7 @@
+m=1, tested=4, fixed=4, boundary=0, ties at top=0, unused gains=0
+m=2, tested=112, fixed=40, boundary=32, ties at top=28, unused gains=12
+m=3, tested=1792, fixed=280, boundary=1152, ties at top=616, unused gains=546
+m=4, tested=8960, fixed=1064, boundary=8704, ties at top=3920, unused gains=4980
+Local distribution and payoff pairs=10868. Interpolation checks=32604.
+Thesis tests=120, sharp bound attained for every size and scale tested.
+All proof checks passed.

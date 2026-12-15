@@ -1,0 +1,18 @@
+Example 1 equilibria 1 solvable True strong False closed best-reply blocks 0
+  Pure replies 0 0 realized regret 9
+  Pure replies 0 1 realized regret 10
+  Pure replies 1 0 realized regret 7
+  Pure replies 1 1 realized regret 7
+Example 2 equilibria 1 solvable True strong True closed best-reply blocks 1
+Example 3 equilibria 3 solvable False strong False closed best-reply blocks 2
+Example 4 equilibria square solvable True strong True closed best-reply blocks 1
+Example 5 equilibria 3 solvable False strong False closed best-reply blocks 2
+Example 6 equilibria 2 solvable False strong False closed best-reply blocks 1
+Odd cycles 3,5,7,9 verified. Uniform zero replies give every player gain 1.
+Majority n 2 sharp centered joint jump 3/4
+Majority n 4 sharp centered joint jump 15/16
+Majority n 6 sharp centered joint jump 63/64
+Majority n 10 sharp centered joint jump 1023/1024
+Two-player continuous path threshold 1/8. Unrestricted exact play has zero regret.
+Strongly solvable path, 8 rational Lipschitz budgets verified.
+All exact checks passed.

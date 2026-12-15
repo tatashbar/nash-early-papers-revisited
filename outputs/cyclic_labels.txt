@@ -1,0 +1,7 @@
+k=3, states=16, probability of (Safe,Safe)=1/16, gain per player=5/16
+k=4, states=25, probability of (Safe,Safe)=1/25, gain per player=11/25
+k=7, states=64, probability of (Safe,Safe)=1/64, gain per player=41/64
+k=10, states=121, probability of (Safe,Safe)=1/121, gain per player=89/121
+k=100, states=10201, probability of (Safe,Safe)=1/10201, gain per player=9899/10201
+k=1000, states=1002001, probability of (Safe,Safe)=1/1002001, gain per player=998999/1002001
+All exact checks passed.

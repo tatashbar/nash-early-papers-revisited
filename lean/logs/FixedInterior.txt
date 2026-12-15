@@ -1,0 +1,21 @@
+'Interior.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.cone_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.fixed_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.protected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@protected_count : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {C : Type} [inst_2 : Fintype C] [Nonempty I]
+  (w : C → ℤ) (F A B : C → I → I → ℝ),
+  matched w A B →
+    (∀ (c : C), units (A c)) →
+      (∀ (c : C), units (B c)) →
+        ∀ (y : I → ℝ),
+          ∑ i, y i = 1 →
+            ∀ (osc b : ℝ),
+              (∀ (i : I), osc + 2 * b < y i) →
+                (∀ (c : C) (j k i : I), |F c j i - F c k i| ≤ osc) →
+                  (∀ (c : C) (j i : I), |A c j i - F c j i| ≤ b) →
+                    (∀ (c : C) (j i : I), |B c j i - F c j i| ≤ b) →
+                      (∀ (c : C), regular (original (A c)) y) →
+                        (∀ (c : C), regular (original (B c)) y) → signed w A y = signed w B y

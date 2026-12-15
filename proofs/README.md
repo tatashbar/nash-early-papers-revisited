@@ -1,0 +1,9 @@
+# Proof files for "Nash's Early Papers Revisited"
+
+These files give proofs that the note uses but does not print in full. They have not been peer reviewed.
+
+- `demand_smoothing_proof.md`: one fixed smooth symmetric success function for the demand game with unique best replies and, for large k, a unique product maximizer near the equal split, whose pure equilibrium payoff sets converge in Hausdorff distance to the whole unit-sum segment. Supports "A boundary case in the later bargaining theory" (Why a unique product maximum cannot establish unique play).
+- `majority_path_jump.md`: on the majority path every selection of exact product equilibria has jump J at least 1 - 2^{-n}, with a unique minimizer, and J < 1 forces payoff 1/2 for every player at some game. Supports "Selection, sensitivity and the cost of extra assumptions" (What changes on the solvable domain?).
+- `poker_equilibrium_component.md`: in Nash's solo three-person poker example, the full-plan equilibria behind the reported behavior form a 29-dimensional isolated connected component with 640 vertices, and every equilibrium in the product of the best-response faces has the reported behavior; equilibria using other plans are not ruled out. Supports "Poker, where equilibrium and a guarantee part company" (Which object could be unique?).
+- `dominance_and_nerve.md`: the mixed strategies that are not strictly dominated are the best replies to joint beliefs; they form the nerve of the cover of the belief simplex by optimality polytopes, which is contractible, with a direct homotopy. Supports "Printed slips and the propositions they leave intact" (The reversed direction of dominance, paragraph "What survives").
+- `extra/demand_frontier_check.py` and its output `extra/demand_frontier_check.txt`: a floating-point illustration of the demand construction at three values of k and seven targets; it proves nothing.

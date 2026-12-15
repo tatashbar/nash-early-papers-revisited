@@ -1,0 +1,12 @@
+'Tri.simplex_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.flagCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.paired_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.small_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.count_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.lift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.product_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.nash_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@nash_profile : ∀ {I : Type} [inst : Fintype I] {A : I → Type} [inst_1 : (i : I) → Fintype (A i)]
+  [inst_2 : DecidableEq I] [Nonempty I] [∀ (i : I), Nonempty (A i)] (u : Table A),
+  ∃ x, ∀ (i : I) (p : ↑(stdSimplex ℝ (A i))), utility u (Function.update x i p) i ≤ utility u x i

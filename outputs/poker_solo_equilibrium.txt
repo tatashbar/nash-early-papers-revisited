@@ -1,0 +1,11 @@
+t=0.000000000, seat 1: 256 plans, max gain 0, 9 tied best
+t=0.000000000, seat 2: 256 plans, max gain 0, 25 tied best
+t=0.000000000, seat 3: 256 plans, max gain 0, 2 tied best
+t=0.043970487, seat 1: 256 plans, max gain 0, 9 tied best
+t=0.043970487, seat 2: 256 plans, max gain 0, 25 tied best
+t=0.043970487, seat 3: 256 plans, max gain 0, 2 tied best
+Independent deal payoffs: -0.146985243421 -0.095823643358 0.242808886779
+Printed v3=0.257330939568, sum error=0.014522052788
+52-card alternative, player III gain 0.023823539068 chips/hand
+All assertions passed.
+Additional algebraic and finite example checks passed.

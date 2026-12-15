@@ -1,0 +1,7 @@
+m 2 N 31 B H 2/3 A H 1/3 private means 2/7 7/9 regret 2/9
+m 3 N 121 B H 3/4 A H 1/4 private means 3/13 13/16 regret 3/8
+m 5 N 781 B H 5/6 A H 1/6 private means 5/31 31/36 regret 5/9
+m 10 N 11111 B H 10/11 A H 1/11 private means 10/111 111/121 regret 90/121
+m 100 N 101010101 B H 100/101 A H 1/101 private means 100/10101 10101/10201 regret 9900/10201
+m 1000 N 1001001001001 B H 1000/1001 A H 1/1001 private means 1000/1001001 1001001/1002001 regret 999000/1002001
+All exact checks passed, including the private-coin variant.

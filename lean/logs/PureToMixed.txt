@@ -1,0 +1,3 @@
+'PureToMixed.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureToMixed.determined' depends on axioms: [propext, Quot.sound]
+'PureToMixed.uniqueness' depends on axioms: [propext, Quot.sound]

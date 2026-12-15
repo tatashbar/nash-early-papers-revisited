@@ -1,0 +1,8 @@
+6,561 complete two-player games, 164,025 game/profile pairs.
+591,361 countering profile pairs on the grid, 28,153 self-countering.
+Grid covers quarter probabilities only. Existence is not inferred from the grid.
+242,630 local tests with one through five actions and five payoff levels.
+Dominance example: both limit responses are constant, all tested weights agree.
+Zero-sum example: all 9 possible limit outputs fail to be fixed.
+Exact equilibrium at (1/3,1/3) survives. The limit map sends it to (1/2,1/2).
+All exact checks passed.

@@ -1,0 +1,1062 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Nash's Early Papers Revisited: Existence, Poker, and What an Equilibrium Forecast Assumes},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabularx}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabular}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlist{leftmargin=1.6em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\newcommand{\say}[1]{\textquotedblleft{}#1\textquotedblright{}}
+\newcommand{\tagline}[1]{\par\noindent{\small\textbf{#1}}\par\nobreak\smallskip}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{lemma}[prop]{Lemma}
+
+\title{Nash's Early Papers Revisited:\\ Existence, Poker, and What an Equilibrium Forecast Assumes}
+\author{Tohid Atashbar\thanks{The views expressed in this note are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 15 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+A Nash equilibrium identifies strategies that are mutually optimal. How much does that tell us about the choices people will make, or the payoffs they can guarantee? This note examines Nash's three early existence arguments, conducts sixteen strategic tests and reconstructs the three-person poker calculations of Nash and Shapley. The three existence arguments are correct. The original texts contain a few printed slips that do not affect them: a reversed dominance comparison, cross-references in the 1951 article left stale when the dissertation's equations were renumbered and a payoff formula inconsistent with conservation of chips. In the poker game with an ante of at least four bets, all three players break even in the always-bet equilibrium, yet two of them cannot guarantee that outcome against coordinated opponents. For one of these two this was reported earlier; we give the exact security levels of both.
+
+A simple observation concerns the information contained in an equilibrium forecast. When a game's unique equilibrium uses every action, any choice is optimal against the forecast. Requiring the predicted payoff ties to hold against actual play, however, identifies the forecast exactly. Nash's population argument assumes that experience teaches participants the returns to all their actions. We show why a rational player may decline to acquire this information and give a sampling rule that recovers those returns under explicit stability conditions. We also derive sharp bounds on the probability of exact balance when players randomize independently with probabilities of bounded spread, and on the smallest total-variation step of Nash's fixed-point map for one player, with payoffs scaled to $[0,1]$, at a given incentive to deviate.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Nash equilibrium, strategic prediction, learning, identification, fixed points, three-person poker.
+
+\noindent\textbf{JEL codes:} C72, C73, C78.
+
+\section{Introduction}\label{intro}
+At a three-person poker table, all players follow an equilibrium plan and break even. Can each still secure that outcome if the other two coordinate their play? In a game studied by Nash and Shapley, a footnote asserts that always betting guarantees this outcome when the ante is at least four bets (\hyperlink{cite.NS}{Nash and Shapley}, \hyperlink{cite.NS}{1950}, p.~115, n.~18). For two of the three seats the answer is no. A single missing bet in one of eight equally likely deals costs the second player a sixteenth of a bet in expectation; a public problem report had already shown that the second seat cannot secure zero (\hyperlink{cite.WeSolve}{Nilsson}, \hyperlink{cite.WeSolve}{2026}). We give the exact security levels. The equilibrium test holds the other players' plans fixed. A guarantee must survive changes in those plans.
+
+A related distinction matters for prediction. Suppose players know the game, can calculate its unique equilibrium and expect their opponents to follow it. Does choosing optimally on that basis produce the predicted frequencies? If the equilibrium uses every available action, each player expects all choices to pay equally well. With a unique equilibrium, the requirement that these ties be accurate then does all the work of selecting the observed frequencies.
+
+The problem is to determine which conclusions depend on which assumptions. The analysis treats Nash's 1950 note, his Princeton dissertation and the 1951 article as distinct arguments (\hyperlink{cite.N50}{Nash}, \hyperlink{cite.N50}{1950a}, \hyperlink{cite.NT}{1950b}, \hyperlink{cite.N51}{1951}). The existence theorem concerns a specified finite game. The dissertation's separate interpretations raise questions about knowledge, experience and behavior. A mistake in one of these arguments bears on another only when the latter relies on the disputed step.
+
+\begin{center}
+\tagline{Table 1. Four questions that require different evidence}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.19\linewidth}Y Y@{}}
+\toprule
+Question & What would settle it? & Finding of this note\\ \midrule
+Existence & A finite game with no independent mixed equilibrium, or a proof for all such games. & Three arguments survive. A separate formal construction reaches the finite-game result.\\
+Printed claims & A violation of an equation, inequality or explicit guarantee under the stated rules. & A few printed slips, and statements in poker that do not hold as printed, can be shown exactly.\\
+Prediction & A reason that the calculated profile describes actual choices. & Optimality against a forecast that is a completely mixed equilibrium imposes no behavioral restriction at all.\\
+Acquisition & A mechanism giving each decision maker the relevant action values. & Information depends on feedback, experimentation and stability.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Three results illustrate the range of the inquiry. In poker, exact enumeration separates what a prescribed strategy guarantees from what the player can secure. In the analysis of expectations, Nash's first published example gives a direct measure of the behavioral content of a forecast. In numerical work, the smallest movement of the fixed-point map for one player, with payoffs scaled to $[0,1]$, can be calculated exactly for a given incentive to deviate.
+
+Section~\ref{lit} places the results in the literature and identifies their contribution. Section~\ref{method} sets out the sixteen tests. Sections~\ref{exist}--\ref{poker} examine the existence arguments and printed calculations. Sections~\ref{belief}--\ref{selection} study prediction, learning and welfare. Section~\ref{barg} examines a separate question of continuity in bargaining. Section~\ref{sec:ai} states how the work was carried out and the limits of the claims. Appendix~\ref{app:code} lists the programs, the formal proofs and the proof files.
+
+\clearpage
+\section{Literature review and contributions}\label{lit}
+The literature on Nash equilibrium addresses three distinct problems. Existence concerns the compatibility of individual best replies. Prediction requires an account of what players believe and how they acquire those beliefs. Applications add questions about the quality of an approximation, the distribution of payoffs and what players can guarantee. The distinction is already visible in the publication history. Nash's 1950 dissertation contains two interpretations of equilibrium that the 1951 article omits (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, pp.~21--23; \hyperlink{cite.Myerson}{Myerson}, \hyperlink{cite.Myerson}{1999}). \hyperlink{cite.KN}{Kuhn and Nasar} (\hyperlink{cite.KN}{2002}, ch.~6) reprint a facsimile of the dissertation. On the creation and reception of the concept see \hyperlink{cite.Leonard}{Leonard} (\hyperlink{cite.Leonard}{1994}), and on the dissertation's population interpretation the Nobel seminar of 1994 (\hyperlink{cite.KHS}{Kuhn et~al.}, \hyperlink{cite.KHS}{1996}).
+
+\subsection{Rational choice and correct expectations}
+Bernheim gives an example in which a game has a unique equilibrium even though players can rationalize other choices (\hyperlink{cite.Bern}{Bernheim}, \hyperlink{cite.Bern}{1984}, pp.~1011--1012). Pearce addresses the danger of circular reasoning in equilibrium justifications (\hyperlink{cite.Pearce}{Pearce}, \hyperlink{cite.Pearce}{1984}, pp.~1029--1030). Aumann and Brandenburger identify conditions on knowledge and conjectures that support an equilibrium conclusion (\hyperlink{cite.AB}{Aumann and Brandenburger}, \hyperlink{cite.AB}{1995}, Theorems A and B). Their results concern conjectures under specified epistemic assumptions. Identifying those conjectures with realized population frequencies requires another step. Hu and Kaneko study how predictions are quantified in Nash equilibrium and rationalizability (\hyperlink{cite.Hu}{Hu and Kaneko}, \hyperlink{cite.Hu}{2026}). The present analysis fixes one forecast and asks which choices are optimal against it.
+
+Bj\"ornerstedt and Weibull address Nash's learning argument directly. They reproduce the passage on p.~22 of the dissertation and ask how participants evaluate unused strategies, what makes experimentation worthwhile and why a completely mixed population should maintain its frequencies when every action ties (\hyperlink{cite.BW}{Bj\"ornerstedt and Weibull}, \hyperlink{cite.BW}{1994}, Secs.~1.2--1.3, pp.~3--6). Weibull separately models perceived payoffs and population frequencies, deriving a stationary-state result under specified adjustment and innovation rules (\hyperlink{cite.Weib}{Weibull}, \hyperlink{cite.Weib}{1994}, Sec.~5.1, Prop.~3). Both the information problem and the indifference objection therefore have clear precedents.
+
+Proposition~\ref{tie} isolates the role of uniqueness in this debate. It is an elementary consequence of the support test for equilibrium and we do not present it as a new theorem. That a player in a mixed equilibrium can deviate without penalty is the classical objection that Harsanyi's purification argument answers (\hyperlink{cite.Harsanyi}{Harsanyi}, \hyperlink{cite.Harsanyi}{1973}). With a unique equilibrium that uses every action, the accuracy of the predicted ties is equivalent to the entire behavioral prediction. Section~\ref{belief} applies the result to Nash's Example 1 and calculates how an error in a payoff comparison translates into an error in predicted frequencies.
+
+\subsection{Learning from observed play}
+Fudenberg and Levine explain how observed play can leave mistaken beliefs about unreached contingencies intact (\hyperlink{cite.FL}{Fudenberg and Levine}, \hyperlink{cite.FL}{1993}). Brezzi and Lai show why endogenous sampling may lead to incomplete learning (\hyperlink{cite.BL}{Brezzi and Lai}, \hyperlink{cite.BL}{2000}). Fudenberg and Kreps study learning of mixed equilibria under explicit behavioral rules (\hyperlink{cite.FK}{Fudenberg and Kreps}, \hyperlink{cite.FK}{1993}). Foster and Vohra's calibration condition (\hyperlink{cite.FV}{Foster and Vohra}, \hyperlink{cite.FV}{1997}) requires more than a correct forecast averaged across all participants in one role. This distinction explains why the examples in Section~\ref{belief} can have accurate average forecasts and mistaken individual choices.
+
+Section~\ref{learn} brings these questions into one framework. It separates what the data can identify, whether a player has an incentive to experiment and whether the observations represent the population facing the decision maker. It also gives a sufficient learning procedure. That procedure uses inverse sampling probabilities, as in bandit algorithms (\hyperlink{cite.Auer}{Auer et~al.}, \hyperlink{cite.Auer}{2002}) and in the payoff-based procedure of Hart and Mas-Colell, which divides each realized payoff by the probability of the action played and explores with a probability that decreases with time (\hyperlink{cite.HMC}{Hart and Mas-Colell}, \hyperlink{cite.HMC}{2001}, p.~188). It explicitly states the convergence assumption needed for the equilibrium conclusion; the conclusion itself is of a known type.
+
+\subsection{Fixed points and numerical approximation}
+The distinction between existence and computation has a close parallel in the literature on fixed points. Becker and coauthors exhibit cycling under repeated application of Nash's map (\hyperlink{cite.Becker}{Becker et~al.}, \hyperlink{cite.Becker}{2007}). Etessami and Yannakakis distinguish small incentives to deviate from proximity to an exact equilibrium, and bound the movement of Nash's map from below by a quadratic function of the incentive to deviate whose constant depends on the number of actions (\hyperlink{cite.EY}{Etessami and Yannakakis}, \hyperlink{cite.EY}{2010}). Daskalakis, Goldberg and Papadimitriou bound the incentive to deviate in terms of an approximate fixed point (\hyperlink{cite.DGP}{Daskalakis et~al.}, \hyperlink{cite.DGP}{2009}, Lemma 3.8). Theorem~\ref{res} sharpens these bounds for a narrower question in a different metric. Given a player's number of actions and maximum available payoff gain, how little probability mass can the update move?
+
+The geometric and formal arguments have their own precedents. Kannai uses oriented volume to prove Sperner's lemma (\hyperlink{cite.Kannai}{Kannai}, \hyperlink{cite.Kannai}{2013}). Lyu and Li give a Lean formalization through Scarf's theorem (\hyperlink{cite.Lyu}{Lyu and Li}, \hyperlink{cite.Lyu}{2026}). Section~\ref{exist} distinguishes what can be attributed to the original fixed-point proofs from what an independent formal construction establishes.
+
+\subsection{Published discrepancies and three-person poker}
+The most direct evidence for some corrections comes from comparing editions. The dissertation gives the correct direction of the dominance comparison and two partnership strategies that differ from the printed poker table (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, pp.~15, 19; \hyperlink{cite.NS}{Nash and Shapley}, \hyperlink{cite.NS}{1950}, p.~116; \hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, p.~293). Greinecker previously identified the equation-reference problem in the definition of a sub-solution (\hyperlink{cite.Grein}{Greinecker}, \hyperlink{cite.Grein}{2022}). Two further references on p.~292 of the article went stale in the same renumbering (Section~\ref{print}). The dissertation also contains the same wide bluffing interval and the same slip in the expression for the third seat's payoff.
+
+Bewersdorff gives the alternative opening probability $19/27$ for seat I, the lower endpoint $3/16$ for seat III and both corrected partnership prescriptions (seat III bluffing at $13/16$ in the partnership with seat I; seat II opening on any card after a pass in the partnership with seat I) (\hyperlink{cite.Bew}{Bewersdorff}, \hyperlink{cite.Bew}{2021}, pp.~456--458). His stakes must be doubled to compare his payoffs with the two-chip example. A 2018 conference abstract by Grosman and Dugar also treats the Nash--Shapley model (\hyperlink{cite.Gros}{Grosman and Dugar}, \hyperlink{cite.Gros}{2018}). Sturmfels, with material prepared by Datta, re-derives the equilibrium opening probabilities of the solo example exactly (\hyperlink{cite.Sturm}{Sturmfels}, \hyperlink{cite.Sturm}{2002}, Sec.~6.2, pp.~74--77). The payoffs, and so the slip in the third payoff, are not treated there. \v{S}imelis finds equilibrium strategies in a different three-person poker model, with a continuum of hands and a single round of betting, and does not study what a player can secure (\hyperlink{cite.Sim}{{\v{S}}imelis}, \hyperlink{cite.Sim}{1977}). A public problem report of 1 December 2026 shows that the second seat cannot secure zero when the ante is at least three bets: against every strategy of that seat, one of two pairs of opposing plans holds it to $-b/32$ or less (\hyperlink{cite.WeSolve}{Nilsson}, \hyperlink{cite.WeSolve}{2026}). One of the two pairs is the pair used in Section~\ref{poker}. That section adds the exact security levels of the second and third seats for every ante at least four times the bet, with certificates from both sides, and necessity and sufficiency for both endpoints of the restricted bluffing interval.
+
+\subsection{Equilibrium selection and welfare}
+Neyman's seminar abstract reports a maximal cost of $1/8$ over paths, and $1/17$ over line segments, for continuous selections of approximate equilibria in symmetric two-by-two games with payoffs in $[0,1]$, with larger obstructions as the number of players grows (\hyperlink{cite.Ney}{Neyman}, \hyperlink{cite.Ney}{2026}). The announcement establishes a close precedent for the constant. It leaves the particular family and proof unspecified. On the positive side, approximate continuous selection for games with interchangeable equilibria is related to the general theory of convex-valued correspondences (\hyperlink{cite.DK}{Dzedzej and Kryszewski}, \hyperlink{cite.DK}{2012}). Section~\ref{selection} explains why the conclusions change across these domains.
+
+The team game in which success requires an exact count of one action appears in work on multi-agent learning (\hyperlink{cite.Cast}{Castellini et~al.}, \hyperlink{cite.Cast}{2019}). Baillon, Cominetti and Vaisman bound the atoms of a sum of independent Bernoulli variables by a Fourier integral on the unit circle, and show that for an even number of trials the splits with half the probabilities at $\alpha$ and half at $1-\alpha$ are exactly the maximizers of the standard deviation times the central atom (\hyperlink{cite.BCV}{Baillon et~al.}, \hyperlink{cite.BCV}{2016}). Theorem~\ref{bal} optimizes the radius of the contour and so uses the empirical variance of the players' individual biases. This allows the admissible probability interval to move and yields a sharp bound at every spread. The associated incentive cost is a separate question.
+
+\subsection{Scope of the contribution}
+The comparison draws on the original texts, published papers, books, preprints, a public problem report and a dated seminar abstract. The absence of an earlier statement in these sources does not establish priority.
+
+\begin{center}
+\tagline{Table 2. Prior results and contributions of this note}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.23\linewidth}Y Y@{}}
+\toprule
+Result & Earlier evidence & Contribution of this note\\ \midrule
+Learning and ties & Prior critiques of Nash's exact passage, including indifference and unseen actions. & An elementary equivalence under uniqueness, a worked test of Example 1, explicit probability thresholds and formal checks.\\
+Printed signs and table entries & Correct alternatives already in the thesis or a later book. & Edition-by-edition comparison with short falsifiers. No priority for the corrected prescriptions.\\
+Poker security & Existing treatments give values and several witness strategies. The failure of the second seat's guarantee at large antes was shown earlier (\hyperlink{cite.WeSolve}{Nilsson}, \hyperlink{cite.WeSolve}{2026}). & Exact security levels of the second and third seats for antes at least four times the bet, with two-sided certificates, and the complete restricted interval.\\
+Balanced play & The game, Fourier method and complementary extrema have predecessors. & A sharp dispersion bound at every spread, including equality cases and the regret of the optimal split.\\
+Nash map & Residual bounds, cycles and formal existence results already exist. & An exact bound on the mass moved at fixed regret and a sharp finite approximation bound.\\
+Continuity & A maximal cost of $1/8$ over paths of symmetric two-by-two games has already been announced. & A calculation for an even-player path, its Lipschitz restriction and a comparison with solvable games.\\
+Bargaining & Multiplicity and frontier limits were studied earlier. & A discontinuous threat example and a specific fixed smooth family with the stated combination of properties.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The strongest candidates for separate mathematical study are Theorems~\ref{res} and \ref{bal} and the exact high-ante security levels. We found no identical statements of these in the sources above. This assessment is provisional. An equivalent result under different terminology, an older edition or a stronger published theorem could change it.
+
+\section{Research design and sixteen strategic tests}\label{method}
+\subsection{Printed slips and questions of interpretation}
+The note examines three kinds of claim. A printed formula can be checked by recomputing the quantity from the original rules. A proof step can be tested by granting its premises and looking for a case in which its conclusion fails. A behavioral interpretation requires a separate account of what people observe, believe and do. Evidence against a stronger interpretation can leave the underlying theorem intact.
+
+The analysis of continuous prediction illustrates the distinction. A rule that chooses a single equilibrium continuously across different payoff tables must meet a condition that Nash did not impose. Within one game, weak conformity asks whether a player would gain by deviating if everyone else followed the prediction. The continuity test in Section~\ref{selection} concerns the performance of a forecasting rule. The conformity test in Section~\ref{belief} concerns the choices a forecast permits.
+
+\subsection{How the claims were tested}
+\begin{enumerate}
+\item \textbf{Identify the claim.} Record the edition, page, object of choice and scope. Distinguish existence of one equilibrium from a guarantee against every opposing plan. Inspect the scan when a prime, fraction or equation number can change the result.
+\item \textbf{Hold the assumptions fixed.} Test the statement on its stated domain. In particular, keep separate a probability distribution used to choose an action, the observed frequency of the action and a belief about that frequency.
+\item \textbf{Construct and challenge a counterexample.} Seek a decisive payoff difference, an endpoint or two indistinguishable records. Check boundary cases and ties. Repair the step where possible, then ask whether the conclusion survives.
+\item \textbf{Match evidence to the claim.} Use analytic proofs for general statements, exact arithmetic and enumeration for finite strategy tables and Lean for selected deductions. A single exact violation can refute a universal statement. A passing numerical grid alone cannot prove it.
+\item \textbf{Compare sources.} Check apparent corrections against earlier versions and later scholarship. Record whether a prior source states the same result, supplies a matching example or addresses a related problem under other assumptions.
+\end{enumerate}
+
+\noindent Table~3 lists the strategic tests in order of priority. The tests share examples, so the rows are not independent observations. The separate examination of the existence proofs and their geometric foundations in Section~\ref{exist} provides checks on the mathematical assumptions underlying the strategic tests.
+
+\clearpage
+\tagline{Table 3. Sixteen strategic tests in order of priority}
+\noindent{\small The last column identifies the claim actually tested. A restriction imposed on a predictive rule is additional to the finite-game theorem.}
+\par\medskip
+{\small\setlength{\tabcolsep}{3.8pt}\renewcommand{\arraystretch}{1.12}
+\noindent\begin{tabularx}{\linewidth}{@{}rL{.234\linewidth}Y@{}}
+\toprule
+& Target & Decisive calculation or conclusion\\ \midrule
+1 & Symmetry and welfare & Exact balance has a sharp upper bound for every even population and every allowed spread. The optimal interior split has positive regret.\\
+2 & Exchange of strategies & The printed cross-reference is stale. Substituting the interchangeability condition restores the product proof. Maximal families may overlap.\\
+3 & Combining choices & Any proper subset of the source profiles may permit safe recombination even when recombining all sources fails for everyone.\\
+4 & Dominance & A comparison on p.~293 runs backwards. Strategies that are not strictly dominated can perform poorly against every independent opposing profile.\\
+5 & Strong solutions & A strong solution in a two-person zero-sum game implies a pure saddle. A pure saddle alone need not close the solution under tied replies.\\
+6 & Representation & Duplicating identical actions preserves equilibria after merging. A permutation-respecting point forecast can move almost all its mass.\\
+7 & Six published games & Exact support checks validate all six equilibrium lists, including faces and endpoints. The empirical remark in Example 5 is outside this check.\\
+8 & Poker & Distinguishing plans, behavior and security shows a slip in one payoff formula and statements about guarantees and uniqueness that do not hold as printed.\\
+9 & Continuity & The majority path has a positive regret cost. The cost can approach zero on the fixed-size solvable class. Nash imposed no such continuity.\\
+10 & Approximation & Vanishing regret forces proximity for a fixed game. There is no such uniform conclusion over varying games.\\
+11 & Beliefs & Correct individual marginals can coexist with an incorrect belief about joint play. A safe action then forgoes a gain of $1/6$.\\
+12 & Credibility & An unreached threat can support a complete-plan equilibrium even when carrying it out would lose one unit.\\
+13 & Coalitions & A unique strict equilibrium can leave a joint improvement arbitrarily close to the entire normalized payoff range.\\
+14 & Adjustment & Simultaneous best replies can cycle. The product of time averages in one example leaves a unilateral gain of $1/4$.\\
+15 & Identification & Repeated observation of a payoff $c$ at one profile permits any gain from $0$ to $1-c$ when other returns in $[0,1]$ remain unspecified.\\
+16 & Negotiation & Reversing proposal rights changes a player's equilibrium share by $1-2/k$ with the same feasible menu.\\
+\bottomrule
+\end{tabularx}}
+\par\medskip
+\noindent{\small\itshape Reading the register.} Rows 2, 4 and 8 include direct checks of print. The other rows principally test implications, stronger prediction requirements or scope. The fixed-point arguments are examined separately in Section~\ref{exist}.
+\clearpage
+
+\section{What the existence proofs require}\label{exist}
+Let $A_i$ be finite and nonempty, $X=\prod_i\Delta(A_i)$ and $u_i$ a real payoff table. Write $x$ for a profile of independent mixed strategies. The return to action $a$ and the expected payoff of the mixture are
+\[
+ V_{ia}(x)=\sum_{a_{-i}}u_i(a,a_{-i})\prod_{j\ne i}x_j(a_j),
+ \qquad U_i(x)=\sum_{a\in A_i} x_i(a)V_{ia}(x).
+\]
+Put $R_i(x)=\max_a V_{ia}(x)-U_i(x)$ and $R(x)=\max_i R_i(x)$. The equilibrium set $E$ is the zero set of $R$. Every summand of $\sum_a x_i(a)(\max_b V_{ib}-V_{ia})$ is nonnegative. Consequently $x\in E$ precisely when each action used with positive probability maximizes its player's return. This proof works on the boundary, including degenerate simplices.
+
+\subsection{The move from pure to mixed strategies}
+A pure payoff table alone does not say how random actions fit together. If each player's lottery is averaged separately with the others held fixed, repeatedly expanding the mixtures gives the displayed product formula. Conversely that formula is affine in each player's probabilities. The maximization of an affine function on a simplex always has a pure maximizer. The statement concerns the best response to a fixed profile. It does not imply that the players have pure best replies that are simultaneously consistent.
+
+The 1950 note compresses this step. The 1951 paper expressly uses separate linearity (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, pp.~286--287). The dissertation goes further in motivating population play by the absence of collaboration (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, pp.~21--22). Two people can observe the same fair public bit and follow it without exchanging messages. Their marginal probabilities are both one half, while the probability of two ones is one half rather than one quarter. A common signal is an added information source. This example shows that silence alone does not imply independence. It leaves untouched the independent experiment defined above. The literature on correlation explicitly accommodates richer sources of information (\hyperlink{cite.Aum}{Aumann}, \hyperlink{cite.Aum}{1974}).
+
+\subsection{Three routes to a fixed point}
+\lead{The 1950 note.} At $x$, the maximizing mixtures for player $i$ form the simplex on the set of pure maximizers. The product correspondence therefore has nonempty compact convex values. Its graph is closed because the finitely many inequalities $U_i(y_i,x_{-i})\ge V_{ia}(x)$ pass to limits. The domain is compact and convex. Kakutani's theorem applies (\hyperlink{cite.N50}{Nash}, \hyperlink{cite.N50}{1950a}, p.~49). The proof needs neither a continuous single best reply nor a convex graph. It does need the candidate deviation and the prescribed action to face the same opponents.
+
+\lead{The dissertation.} After rescaling Nash's weights by a common positive factor, write $w_a=(1-\lambda\Delta_a)_+$, where $\Delta_a=\max_b V_{ib}-V_{ia}$, $\lambda$ is a positive integer and $s_+=\max(s,0)$. At least one weight is one. Normalization by $W=\sum_a w_a$ gives a continuous self-map. At a fixed point, every used action is less than $1/\lambda$ from optimal. Compactness supplies a convergent subsequence and continuity of $R$ gives equilibrium in the limit (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, pp.~5--6).
+
+There is a sharper finite bound. With $m$ actions let $c=1/(1+\sqrt m)$ and let $b$ be any best action. At a fixed point of the approximant,
+\[
+ \lambda R_i=1-\frac{\sum_a w_a^2}{W},\qquad
+ \sum_a w_a^2-2cW=\sum_{a\ne b}(w_a-c)^2.
+\]
+The identity follows from $1-2c=(m-1)c^2$. Hence
+$R_i\le(\sqrt m-1)/[\lambda(\sqrt m+1)]$. Equality occurs when one action pays $(1-c)/\lambda$ and all others pay zero. This is a bound for fixed points of the approximants, with no convergence-rate assertion for iterating them.
+
+The pointwise limit chooses uniformly among maximizers. Its range is finite, so on the connected domain it is continuous exactly when each maximizing set is constant. In games with strictly dominant actions throughout, it is constant. The dissertation's description of discontinuity thus needs qualification if read universally. The proof takes limits of fixed points of the approximating maps. It does not infer a fixed point of the limiting map.
+
+\lead{The 1951 article.} For one player write $v_a=V_{ia}(x)$, $u=x_i\cdot v$, $g_a=(v_a-u)_+$ and $G=\sum_a g_a$. Nash uses the continuous update
+\[
+ T_i(x)_a=\frac{x_i(a)+g_a}{1+G}.
+\]
+At least one used action has value at most $u$. Its $g_a$ vanishes, so if $G>0$ that action strictly loses mass. A fixed point must have $G=0$ for each player. The converse is immediate. Another check is
+\[
+ v\cdot(T_i(x)-x_i)=\frac{\sum_a g_a^2}{1+G}.
+\]
+Nash's own argument on p.~288 has both steps: the observation that some used action is least profitable shows that every $g_a$ vanishes at a fixed point, and equation (2) on p.~287, which equates the best mixed and the best pure reply, turns the absence of a better pure strategy into the equilibrium condition (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, pp.~287--288). Simultaneously applying all updates also changes opponents, so the last identity gives no general ascent theorem for repeated play.
+
+\subsection{Testing the inherited topology}
+Kakutani's approximation proof (\hyperlink{cite.Kak}{Kakutani}, \hyperlink{cite.Kak}{1941}), as we read it, requires a selection at each vertex. Nonemptiness is operationally necessary even where the first description of a convex subset does not spell it out. An everywhere-empty correspondence would fail immediately. The best-reply correspondence has nonempty values. In the approximation proof, the vertices of a shrinking simplex approach the same limit, and one takes a common subsequence of their selected values and barycentric coefficients. Closed graph places the limiting values in the required set. Convexity then places their weighted mean there. Choosing unrelated subsequences would not suffice.
+
+The product of simplices has equality constraints and need not have interior in the full coordinate space. This poses no difficulty. In the affine hull one can enclose the product in a simplex, retract continuously by nearest-point projection, and apply the map after retraction. A fixed point belongs to the product because the map takes values there. The same construction preserves the values of a correspondence. An arbitrary nonlinear coordinate change need not preserve their convexity.
+
+Brouwer's degree argument passes through charts, subdivisions, adjustments at vertices and the passage to a cell (\hyperlink{cite.Brouwer}{Brouwer}, \hyperlink{cite.Brouwer}{1911}). Three distinctions matter.
+\begin{enumerate}
+\item \textbf{Coverage and signed counting.} A partially defined affine interpolation can miss source cells. A count at one fixed regular target strictly inside a chart may still be protected. Contributions on shared faces cancel when the vertex data match and orientations oppose. A seam mismatch, a singular test value or a target approaching the boundary removes a premise of that count.
+\item \textbf{Repair and attribution.} On the unit $\ell^1$ sphere in $d$ coordinates, replace $v_j$ by $\operatorname{sign}(v_j)(|v_j|-\eta)_+$ and normalize. If $d\eta<1$, the normalized point moves by at most $2d\eta$ in $\ell^1$. Vertex oscillation below $\eta$ within a cell precludes two surviving opposite signs in one coordinate. Hence all adjusted images of its vertices lie on one closed facet. Shared vertices receive the same adjustment. This supplies compatible interpolation. A normalized straight homotopy to a sufficiently close sphere map avoids the origin. It is a modern sufficient construction, and does not establish the historical author's precise intent.
+\item \textbf{What has to shrink.} If a cell retains a long edge $[v,w]$, interpolation of $f(z)=\|z\|^2$ makes an error $\|v-w\|^2/4$ at its midpoint. Thus vanishing minimum thickness alone cannot guarantee uniform approximation. Vanishing maximum diameter can, by uniform continuity. Our reading of \emph{Breite} did not establish that Brouwer meant minimum thickness. On a deliberately weak sequence of meshes the interpolated map for payoff differences $2q-1$ and $1-3p$ has fixed point $(2/5,1/2)$ instead of $(1/3,1/2)$. Column's true gain there is $1/10$. This is computed exactly in \texttt{weak\_mesh.py} and proved formally in \texttt{WeakMesh.lean}. It refutes the weak mesh criterion.
+\end{enumerate}
+
+The historical inquiry and the independent proof have different scopes. Several Lean files check implications conditional on stated fixed-point or geometric hypotheses. A separate file, \texttt{NashExistence.lean}, constructs a signed count on barycentric flags and proves \texttt{Tri.nash\_profile}. That construction does not presume a Nash or fixed-point conclusion. It is a second route to the finite theorem, with no claim to formalize every sentence of Brouwer. Oriented-volume proofs of Sperner's lemma and another Lean route through Scarf already exist (\hyperlink{cite.Kannai}{Kannai}, \hyperlink{cite.Kannai}{2013}; \hyperlink{cite.Lyu}{Lyu and Li}, \hyperlink{cite.Lyu}{2026}). A Lean formalization of the Brouwer and Kakutani theorems is also publicly available (\hyperlink{cite.harfe}{harfe}, \hyperlink{cite.harfe}{2025}). On the history of triangulation see \hyperlink{cite.Kuiper}{Kuiper} (\hyperlink{cite.Kuiper}{1977}).
+
+\subsection{What an incomplete numerical search can miss}
+A rational table need not have a rational equilibrium, and an isolated solution need not have a nonsingular derivative. One example uses seven signs with means $x,y_1,\dots,y_6$. Give a player choosing sign $s$ payoff $(1+sD)/2$. Specify the following differences on pure signs, then average independently.
+\[
+ \begin{gathered}
+ D_j=(2y_{j+1}-x)/4\ (j<6),\quad D_6=(x-2y_1)/4,\\
+ D_X=-\prod_{j=1}^3 F(y_{2j-1},y_{2j}),
+ \quad F(a,b)=\tfrac12(1+a)(1+b)-1 .
+\end{gathered}
+\]
+If $y_1>x/2$, player 6 chooses $-1$ and the chain forces $y_1=-1$, a contradiction. The opposite inequality similarly forces $y_1=1$. Interior mixing then propagates $y_j=x/2$ throughout. With $q=(1+x/2)/2$, the last difference is $-(2q^2-1)^3$. Neither extreme $x$ is optimal. The unique solution has $q=1/\sqrt2$ and $x=2(\sqrt2-1)$. A triple zero of the reduced equation and a rank-six Jacobian defeat a search limited to regular roots. They present no difficulty for a topological existence theorem. Replacing the chain by four $Y$ players and using $D_X=-[(2q^2-1)^2+1/4]/2$ after substitution instead forces a boundary solution. A search for indifference alone misses it.
+
+\section{A sharp test of approximate fixed points}\label{residual}
+A practical way to mistake a numerical issue for a logical one is to stop once Nash's map moves little. Normalize the player's pure returns to $[0,1]$ and keep the opponents fixed. Denote the player's regret by $r=\max_a g_a$ and write $\delta=\TV(T_i(x),x_i)=\tfrac12\|T_i(x)-x_i\|_1$. Normalization matters because the size of a step changes with payoff units.
+
+\begin{thm}[Smallest possible step at prescribed regret]\label{res}
+For $m\ge2$ actions let $k=m-2$. For $r=0$ the step is zero. For $r>0$ put $z=0$ if $k=0$, and otherwise set
+\[
+ z_0=\frac{r^2}{1+r+\sqrt{(1+r)^2+kr^2}},
+ \qquad z=\min\{z_0,\sqrt{r(1-r)/k}\}.
+\]
+Fix the other players' strategies and let $v\in[0,1]^m$ be player $i$'s vector of pure returns against them. The least value of $\delta=\TV(T_i(x),x_i)$ over all $v\in[0,1]^m$ and all mixtures $x_i$ with regret $r\in[0,1]$ is
+\[
+ \delta_{\min}=\frac{r^2+kz^2}{1+r+kz}.
+\]
+\end{thm}
+\begin{proof}
+Write $D=(1+G)\delta$. The entries of $g-Gx_i$ sum to zero, so their positive part sums to $D$. Since $v_a-u=g_a$ wherever $g_a>0$ and $\sum_a x_i(a)(v_a-u)=0$, we have $v\cdot(g-Gx_i)=\sum_a g_a^2$. A vector whose entries sum to zero has inner product at most the sum of its positive part with any $v\in[0,1]^m$. Hence $D\ge\sum_a g_a^2$. One gain equals $r$, and some action used by $x_i$ pays at most $u$, so its gain is zero. For $k=0$ this proves the lower bound. If $r=1$ the mean is zero, and the supports of $g$ and $x_i$ are disjoint, so $\delta=G/(1+G)$ with $G\ge1$ and $\delta\ge1/2$. Otherwise, for $k>0$,
+\[
+ D\ge r^2+2z(G-r)-kz^2. \tag{R}
+\]
+If $z=z_0$, use $kz^2+2(1+r)z=r^2$ in (R) to obtain $\delta\ge2z$, as required.
+
+For the other branch put $\alpha=1-r$. Then $kz^2=r\alpha$ and $0<z<z_0<r/2$. The desired bound becomes $\delta\ge r/(1+r+kz)$. When $D\le r$, rearrange (R) to get
+\[
+ \frac1\delta\le\frac1{2z}+\frac{1+r-(r^2-kz^2)/(2z)}D .
+\]
+The numerator over $D$ is negative. Replacing $D$ by $r$ gives the result. For $D\ge r$ put $y_a=\min(g_a,Gx_i(a))$ and $H=\sum y_a=G-D$. We have $\sum y_ag_a\le uD\le\alpha D$. Indeed $y_a\le Gx_i(a)$ and $\sum_{g_a>0}x_i(a)(v_a-u)=\sum_{v_a<u}x_i(a)(u-v_a)\le uX_0$, where $X_0$ is the mass that $x_i$ puts on actions with $g_a=0$. The corresponding entries of $g-Gx_i$ are $-Gx_i(a)$, and the negative part sums to $D$, so $D\ge GX_0$. Finally $u\le1-r=\alpha$. At a maximum coordinate $g_a=r\ge2z$, and at a zero coordinate $y_a=0$. Elsewhere $y_ag_a\ge y_a^2\ge 2zy_a-z^2$. Thus $\alpha D\ge 2zH-kz^2\ge2zH-\alpha D$. It follows that $H/D\le\alpha/z=kz/r$, which gives $1/\delta=1+(1+H)/D\le(1+r+kz)/r$.
+
+For attainment set $G=r+kz$, $D=r^2+kz^2$, and choose a best action of value 1, $k$ intermediate actions of value $1-r+z$ and a worst action of value zero. Assign masses $(r-D)/G$, $z/G$ to each intermediate action and $D/G$ to the worst. They are nonnegative since $D\le r$. Direct substitution gives mean $1-r$, gains $r,z,\ldots,z,0$ and exactly the claimed displacement.
+\end{proof}
+
+For a transparent illustration, one action pays 1, forty thousand each pay $0.202$, and one pays zero. Assign masses $0$, $1/40400$ to each intermediate action and $1/101$ to the last. Mean payoff is $0.2$ and the best deviation gains $0.8$. The update moves just $4/409$ of the probability mass. A one-percent stopping test accepts the point. This is the extremal profile of Theorem~\ref{res} for $m=40{,}002$ and $r=4/5$ (here $z=1/500$), so no payoff vector and mixture with this regret and this number of actions moves less mass. Earlier work already establishes dimension-dependent links between approximate fixed points and approximate equilibria (\hyperlink{cite.DGP}{Daskalakis et~al.}, \hyperlink{cite.DGP}{2009}, Lemma 3.8). The refinement here concerns the exact lower envelope in a specified metric.
+
+
+\section{Printed slips and the propositions they leave intact}\label{print}
+\subsection{Replacing one number restores the sub-solution proof}
+On p.~290 of the 1951 article the definition of a sub-solution points to (1), the equilibrium condition. Its proof invokes (5), interchangeability (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}). Greinecker had already identified the reference problem by comparison with the dissertation (\hyperlink{cite.Grein}{Greinecker}, \hyperlink{cite.Grein}{2022}). The dissertation carries two different equations labelled (1), the equilibrium condition on p.~3 and interchangeability on p.~9, and the definition kept the label when the article renumbered them. The same renumbering left two stale references on p.~292 of the article, where the proof of Theorem~5 appeals to Theorem~2 and to conditions (2), meaning Theorem~3 and condition (7). The consequence of the first can be tested without guessing the author's intention.
+
+If every member of a set need only be an equilibrium, every subset of $E$ satisfies that requirement and the unique maximal one is $E$. In Nash's Example 3, $E=\{(0,0),(1,1),(1/2,1/2)\}$ in first-action probabilities. It does not contain $(0,1)$, despite both coordinates occurring separately. It cannot be the product of its projections. Thus the literal reading contradicts Nash's own Theorem~3.
+
+Under (5), successive substitutions of one coordinate at a time generate the entire product of the projections. To enlarge a given factor, intersect all the inequalities saying that every resulting profile is an equilibrium while the other coordinates range over their existing factors. With one coordinate varying, these are affine inequalities. The intersection is closed and convex, and maximality makes it the original factor. If all equilibria are interchangeable, a single fixed opposing equilibrium profile suffices to identify a factor. Its finitely many constraints make it polyhedral. These are the conclusions needed for the subsequent theorems.
+
+A useful test for the repaired definition pays three players
+\[
+ r(1-p),\quad r(1-q),\quad (1-r)c+rpq,\qquad 0<c<1.
+\]
+Here $p,q$ are the probabilities of action 1 and $r$ is the probability of a test. When $r>0$, the others set $p=q=0$, making testing suboptimal. Thus $E=\{r=0,\ pq\le c\}$. The maximal interchangeable sets are
+$[0,t]\times[0,c/t]\times\{0\}$ for $c\le t\le1$: a feasible rectangle extends down to zero and its upper corner can be enlarged until its product is $c$. All share a square and all yield the same payoffs. Mixing recommendations from different rectangles can still produce $(1,1,0)$ with regret $1-c$. For the general theory of strategic equilibrium see \hyperlink{cite.VD}{van Damme} (\hyperlink{cite.VD}{2002}).
+
+\subsection{The reversed direction of dominance}
+Suppose $s'$ strictly dominates $s$. For a mixture $t$ assigning positive mass to every action $j$ where $s_j>s'_j$, choose
+\[
+ 0<\rho\le\min_{j:s_j>s'_j}\frac{t_j}{s_j-s'_j},
+ \qquad t'=t+\rho(s'-s).
+\]
+All coordinates remain nonnegative and sum to one. Against each opposing profile $y$,
+\[
+ u_i(t',y)-u_i(t,y)=\rho\,[u_i(s',y)-u_i(s,y)]>0.
+\]
+The journal text says $t$ dominates $t'$ (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, p.~293). The dissertation already has the correct direction and the positive sign on the step (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, p.~15). The discrepancy is local. For an action paying zero and another paying one against every opponent, let $t=s$ be the zero action. Then $t'$ pays $\rho$ for $0<\rho\le1$, directly settling the sign. A negative step would not be feasible in this example.
+
+\lead{What survives.} Strict dominance still rules out equilibrium use. Nash adds that the set of undominated strategies is simply connected and is a union of faces of the strategy simplex (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, p.~293). For his strict notion of dominance this also survives. Against the simplex of joint opponent beliefs, let $C_a$ be the polytope where action $a$ is optimal. Separation of the attainable payoff vectors from the strictly better orthant gives a nonnegative supporting functional for every vector that is not strictly dominated. Normalize it as a joint belief. Hence the mixed strategies that are not strictly dominated are exactly the best replies to some joint belief. They form the union of the faces spanned by supports whose $C_a$ have a common point, which is the nerve of the family of nonempty $C_a$. These sets are closed and convex and cover the belief simplex, so by the nerve theorem the set of mixed strategies that are not strictly dominated is contractible, and in particular simply connected. A direct proof is in the repository file \texttt{proofs/dominance\_and\_nerve.md}. Under weak dominance the characterization by best replies fails, since a best reply to a belief without full support can be weakly dominated. The supporting belief may be correlated.
+
+That last qualification can matter almost as much as the full payoff range. With $r\ge2$ opponents choosing from $k$ labels, give the focal player a safe payoff $1/k+\eta$. Guessing label $j$ pays 1 unless all opponents agree on a different label. Under a uniform lottery on unanimous profiles Safe is strictly best for $\eta>0$. For product opponents put $z_j=\Pr(\text{all choose }j)$ and order $u_j=z_j^{1/r}$ decreasingly. The arithmetic-geometric mean inequality gives $\sum_j u_j\le1$. Such vectors are convex combinations of zero and uniform vectors on the first $\ell$ labels, with weights $\ell(u_\ell-u_{\ell+1})$ and $u_{k+1}=0$. Convexity implies
+\[
+ \sum_{j\ge2}u_j^r\le\max_{2\le\ell\le k}(\ell-1)/\ell^r=2^{-r}.
+\]
+Fair play on two common labels attains the bound. The minimum gain from leaving Safe over all independent profiles is therefore $1-2^{-r}-1/k-\eta$ whenever this is positive. Survival of strict dominance says little about the cost of acting on an inadmissible independence model.
+
+\subsection{Six equilibrium lists used as controls}
+Put $p,q$ equal to the probabilities of each player's first action. Each advantage is affine in the opposing probability. Partition each axis at its endpoints and at any interior root of the corresponding affine advantage. On each product of singleton cuts and open intervals, both support patterns and advantage signs are constant. This explains why a finite rational check certifies whole sets in these examples.
+
+\begin{center}
+\tagline{Table 4. Recovered equilibrium sets in Nash's six examples}
+\small
+\begin{tabularx}{\linewidth}{@{}cL{.40\linewidth}Y@{}}
+\toprule
+Example & Set in $(p,q)$ coordinates & Interpretation\\ \midrule
+1 & $\{(9/16,7/17)\}$ & Unique, completely mixed.\\
+2 & $\{(0,0)\}$ & Unique and strict.\\
+3 & $\{(0,0),(1,1),(1/2,1/2)\}$ & The cross-reference control.\\
+4 & $[0,1]^2$ & All choices tie. Payoffs $(q,p)$ vary.\\
+5 & $\{(0,0),(1,1),(1/4,3/8)\}$ & The additional empirical remark was not tested.\\
+6 & $\{(0,0),(1,1)\}$ & The equilibrium $(0,0)$ is weak. Nash calls it an example of instability.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent All six printed lists agree with our recomputation (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, pp.~291--292). They provide a useful control against interpreting every issue in a paper as evidence of a common mathematical defect.
+
+\section{Poker, where equilibrium and a guarantee part company}\label{poker}
+\subsection{Rules, units and the two sources}
+The solo example (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, pp.~293--294) studies individual deviations. The joint paper with Shapley (\hyperlink{cite.NS}{Nash and Shapley}, \hyperlink{cite.NS}{1950}, pp.~105--116) also studies what a player can secure against coordinated opponents. For equal ante and bet, its own coalition values already lie below each seat's equilibrium payoff (\hyperlink{cite.NS}{Nash and Shapley}, \hyperlink{cite.NS}{1950}, pp.~113, 116). The distinction between an equilibrium payoff and a guarantee is therefore theirs. What does not hold is the guarantee asserted for large antes. The model used for the calculations has eight equally likely triples of independently drawn High and Low cards. Players ante $a$ and may open for $b$ in seat order. After an opening, the other seats may call in cyclic order. Highest participating hands share the pot. If all pass, antes return. A player's net payoff subtracts all contributions. Partnerships may coordinate plans before the deal. A partner still sees only that partner's own rank and public actions in play. A literal finite deck sampled without replacement changes the probabilities. It is a separate sensitivity test.
+
+The single-player security level is
+\[
+ s_i=\max_{\sigma_i}\min_{\tau_{-i}}\EE[u_i(\sigma_i,\tau_{-i})].
+\]
+For fixed $\sigma_i$, testing every pair of deterministic opposing plans suffices even if partners correlate their plans ex ante. For the opposite bound, fix a distribution of opposing plans and test every pure plan of $i$. The two inequalities together certify a value. An equilibrium payoff is evaluated at one particular opposing profile.
+
+\subsection{A slip in a payoff formula of the solo example}
+Set $a=b=2$ chips and denote the first seat's High opening probability by $A$, avoiding the joint paper's lettering. The four nontrivial opening probabilities in the solo game are
+\[
+ A=\frac{21-\sqrt{321}}{10},\quad D=\frac{5-2A}{5+A},
+ \quad L=\frac{4A-1}{5+A},\quad H=\frac{5A+1}{4}.
+\]
+The other three are the second seat's rates on High and Low and the third seat's rate on Low, respectively. (Here $L$ and $H$ are probabilities, not card ranks.) The first seat passes on Low, the third opens on High and calls are made on High only. The first two payoffs are $-(1+17A)/[8(5+A)]$ and $-(1-2A)/4$. The printed third payoff $79(1-A)/[40(5+A)]$ would make the sum $A/[4(5+A)]>0$, using $5A^2-21A+6=0$. Every deal conserves chips. The third payoff must instead be
+\[
+             v_3=\frac{79-89A}{40(5+A)}\simeq 0.243 .
+\]
+The printed decimal is consistent with this correction. The same symbolic discrepancy occurs on dissertation p.~19. Enumeration in $\mathbb Q(\sqrt{321})$ verifies the equilibrium behavior and the corrected payoff independently of the zero-sum check. The discrepancy is in the expression, not in the reported opening rates.
+
+\subsection{Which object could be unique?}
+A complete plan records decisions for two ranks at four public situations. These are the opening opportunity, the immediate response to an opening and the last response after a fold or a call. Each seat therefore has $2^8=256$ tables, with redundancy. At the reported behavior the numbers of zero-loss plans are $9,25,2$ for the three seats. The corresponding ranks of the normalization and opening constraints are $2,3,2$. All zero-loss plans of a seat agree at every situation that their own choices allow them to reach, apart from the opening instructions, so these are the only constraints.
+
+For seat II the four class masses by Low and High opening instructions $00,10,01,11$ can be
+\[
+                (1-D-L+t,\ L-t,\ D-t,\ t),\quad 0\le t\le L .
+\]
+Only one of these two rank instructions can be observed in a hand. Changing their correlation preserves every unilateral payoff comparison. The zero-loss classes have sizes $(1,0,8,0)$, $(1,4,4,16)$ and $(0,0,1,1)$. A relative interior point distributes positive class mass across all its representatives. Hence the dimension of the fiber at those behavior probabilities is
+\[
+                  (9-2)+(25-3)+(2-2)=29 .
+\]
+At a vertex each positive class uses one representative and seat II is at an endpoint of its interval. This gives $8(16+64)=640$ vertices. After removing own-unreachable instructions there is still the one free correlation $t$. Passing to behavior removes it. The proof in the repository file \texttt{proofs/poker\_equilibrium\_component.md} shows that this set is an isolated connected component of the equilibrium set, and that every equilibrium using only plans that are best replies to the reported behavior has the reported opening probabilities. Whether equilibria using other plans, with other behavior, exist is not decided. Nash himself distinguishes behavior from complete plans on p.~293. The distinction limits what the multiplicity establishes.
+
+\subsection{A guarantee that does not hold under the published rules}
+Footnote 18 on p.~115 of the joint paper assigns an always-bet guarantee of zero when $a\ge4b$ (\hyperlink{cite.NS}{Nash and Shapley}, \hyperlink{cite.NS}{1950}). Let seat I open on High only and always call. Let II always bet. Let III always bet except to fold on Low after I opens and II calls. Relative to universal betting, the only deal changing II's return is High--High--Low. The two High players split a pot missing one bet. Seat II loses $b/2$ on an event of probability $1/8$. The expected loss is $b/16$. This single calculation shows that the guarantee does not hold. The same pair of opposing plans appears in a public problem report of 1 December 2026, which shows that seat II cannot secure more than $-b/32$ for any $a\ge3b$ (\hyperlink{cite.WeSolve}{Nilsson}, \hyperlink{cite.WeSolve}{2026}). The exact levels below go beyond that bound.
+
+Could a different plan protect II? Put $t=a/b\ge4$ and measure net winnings in bets. Matching lower and upper certificates give
+\[
+ s_1=0,\qquad s_2=-1/16,\qquad
+ s_3=\frac{-4t^3+5t^2+3t+6}{16(3t^3+2t)} .
+\]
+At $t=4$ the third level is $-0.049375$. As $t$ grows it approaches $-1/12$. Separate opponents minimize the payoffs for different seats, so security values need not sum to zero. Universal betting remains an equilibrium for every $t\ge4$. Its break-even payoffs are not individually enforceable by II or III.
+
+For each seat the certificate checks $65{,}536$ opposing pairs against a specified defense and $256$ individual plans against a specified opposing lottery. In all, $197{,}376$ polynomial inequalities are checked. The certificate weights are polynomials in $t$ that stay nonnegative and sum to the common denominator for all $t\ge4$. Clearing positive denominators and substituting $t=4+h$ gives polynomials in $h$ whose coefficients are nonnegative. This establishes the conclusion for the whole half-line $h\ge0$, beyond the cases on a numerical grid.
+
+\subsection{The equal-ante table at two chips per bet}
+The printed values $-1/6,-5/44,1/32$ chips for outsiders I, II and III survive. Several prescriptions and the accompanying uniqueness assertion do not. Default play means opening or calling on High and passing or folding on Low. The following changes hold the remaining instructions fixed as in the tests.
+
+\lead{Seat III's bluffing interval.} Open on High, open on Low with probability $x$, and call a lone opening by II on Low with probability $1/4$. Use the usual High-only calls elsewhere. If I and II open and call on High only, III earns $x/2-1/16$. If I instead opens only on Low, III earns $5/16-x/2$. To secure $1/32$, both must be at least that large. Therefore
+\[
+                3/16\le x\le9/16.
+\]
+The stated range $[0,2/3]$ is too wide in both the dissertation and the joint paper. Full enumeration at both endpoints, followed by linearity, proves sufficiency throughout this restricted family.
+
+\lead{Partners I and III.} Use the joint table's lottery. With probability $8/11$, I passes and III opens on Low at rate $x$ after two passes. In the other branch I opens on High and III does not bluff. Two plans by II, default and opening after a pass only on Low with the other instructions unchanged, yield respectively
+\[
+              (32-64x)/176,\qquad (-124+128x)/176 .
+\]
+Keeping both at most $-5/44$ forces $x=13/16$. At the printed $3/16$, default earns $+5/44$. The sign of the outsider's payoff reverses.
+
+\lead{Partners I and II.} Keep I's High opening rate $3/4$ and use the table's separate randomizations, with all other calls at default. Write $e,f$ for II's High and Low opening rates after a pass. Default play by III earns $(12-10e-f)/32$. The printed prescription and its defaults give $e=f=0$ and $3/8$ to III, twelve times the target. Requiring no more than $1/32$ forces $e=f=1$. The dissertation's p.~19 table already contains both corrected partner prescriptions, in different notation, and Bewersdorff prints both (\hyperlink{cite.Bew}{Bewersdorff}, \hyperlink{cite.Bew}{2021}, pp.~456--458). No priority is claimed for them.
+
+\lead{Seat I's uniqueness.} Opening on High at rate $2/3$ is not the only way to secure $-1/6$. Another plan opens on High at $19/27$ and calls on Low at $2/27$ after two passes and an opening by III. The initial move differs, so this cannot be dismissed as behavior at an unreachable history. Both endpoint defenses pass all opposing pairs, and lotteries between them retain the same security level. Bewersdorff also gives the alternative opening prescription (\hyperlink{cite.Bew}{Bewersdorff}, \hyperlink{cite.Bew}{2021}, chap.~43). Section~\ref{lit} discusses this precedent.
+
+\lead{Unreached decisions.} A separate calculation resets unused decisions at the all-bet profile to High-only betting. The observed path is unchanged. If I then switches its Low opening to passing, the gain is $3b/8$ ex ante. A recoding harmless for reporting observed play can change profitable deviations. This qualification concerns evaluation using the recoded strategies. It does not affect a test retaining the original continuation plans.
+
+
+\section{What an equilibrium forecast assumes}\label{belief}
+\subsection{The primary passage and the two interpretations}
+Nash introduces a population for each role on p.~21 of his dissertation. Participants acquire empirical information, role frequencies are stable, and a random playing draws participants from those populations. Exact knowledge of the whole game is unnecessary. On p.~22 he identifies the payoffs of pure alternatives under the population frequencies. His crucial sentence says that assuming participants accumulated evidence \say{is to assume that those playing in position $i$ learn the numbers} in the preceding formula (\hyperlink{cite.NT}{Nash}, \hyperlink{cite.NT}{1950b}, pp.~21--22). He then reasons conditionally on knowing them. The text contains neither a sampling plan nor a proof of consistency of the participants' estimates.
+
+On p.~23 he qualifies the population argument by acknowledging imperfect information, utilization and stability. He then changes problems. The single-play interpretation asks what a rational prediction should satisfy if deducible and usable by players who know the game. For a solvable game he speaks about behavior in the sets of equilibrium strategies. Myerson documents the omission of these interpretations from the journal version (\hyperlink{cite.Myerson}{Myerson}, \hyperlink{cite.Myerson}{1999}). Treating either sketch as a lemma used to prove existence would mislocate the argument.
+
+\subsection{The significance of the quantifiers}
+Write $m_{ia}$ for the action values participants use, and retain $x$ for actual independent behavior. In the accurate case everyone in each role has the same true list. Define
+\[
+ \begin{aligned}
+ A(x,m)&:\quad m_{ia}=V_{ia}(x) &&\text{for all }i,a,\\
+ O(x,m)&:\quad x_i(a)>0\ \Longrightarrow\ m_{ia}\ge m_{ib} &&\text{for all }i,a,b.
+ \end{aligned}
+\]
+The values must apply at the time and information state of choice. An unconditional population statistic alone need not give a participant's conditional returns. Granting the comparison that Nash uses, we obtain
+\begin{equation}\label{projection}
+ x\in E\quad\Longleftrightarrow\quad \exists m\,[A(x,m)\ \text{and}\ O(x,m)] .
+\end{equation}
+Indeed substitution of $V(x)$ proves one direction and this same list witnesses the other. Accuracy alone, with $m$ free to depend on $x$, restricts no profile. Even a player knowingly making a poor choice may know the right numbers. Equation~\eqref{projection} describes compatible behavior. Its reverse direction supplies a vector of numbers and makes no inference about a real person's knowledge.
+
+Now fix a forecast $e$. Weak conformity requires that a player cannot profit by unilaterally leaving the forecast if the others follow it. That is $O(e,V(e))$. Actual optimization by people who expect the others to follow it gives $O(x,V(e))$. Accuracy of the same forecast against actual opponents is the further assertion $A(x,V(e))$. The difference between a variable list $V(x)$ and the fixed list $V(e)$ is critical.
+
+\begin{prop}[How much information the predicted ties contain]\label{tie}
+If an equilibrium $e$ uses every pure action of every player, then $O(x,V(e))$ holds for every profile $x$. If $e$ is also the unique equilibrium, then
+\[
+ x=e\quad\Longleftrightarrow\quad V(x)=V(e)
+ \quad\Longleftrightarrow\quad
+ V_{ia}(x)=V_{ib}(x)\ \text{for every }i,a,b .
+\]
+\end{prop}
+\begin{proof}
+Every action maximizes at $e$, so every mixture attains the maximum against the forecast. Substitution gives the first forward implication and indifference at $e$ gives the second. If every action ties against actual opponents, every action used at $x$ maximizes. Thus $x\in E$, which by uniqueness gives $x=e$.
+\end{proof}
+
+This short proposition sharpens the circularity question. If one starts with the equilibrium forecast and simply asserts its indifferences hold in fact, one has made an assumption equivalent to the behavior to be explained. The argument on p.~22 instead lets the list depend on actual play. Deriving the list from measurements could give a noncircular account. The critical weakness is the absence of such a derivation in the passage. The theorem does not require the claim that Nash covertly inserted a forecast into his proof.
+
+\subsection{The test in Nash's own first example}
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Row and Column & $\alpha$ with probability $q$ & $\beta$ with probability $1-q$\\ \midrule
+$a$ with probability $p$ & $(5,-3)$ & $(-4,4)$\\
+$b$ with probability $1-p$ & $(-5,5)$ & $(3,-4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The returns from switching from the second to the first action are $17q-7$ for Row and $9-16p$ for Column (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, Example 1, p.~291). If $q>7/17$, optimality forces $p=1$ and then $q=0$. If $q<7/17$, it forces $p=0$ and then $q=1$. Thus $q=7/17$, and Column's interior play forces $p=9/16$.
+
+Against that forecast each Row action earns $-5/17$ and each Column action earns $1/2$. Both could select their first actions with certainty while optimizing against the forecast. At the resulting $(a,\alpha)$ Column can gain seven by switching from $-3$ to 4. This outcome violates forecast accuracy. No change to the game, unmodeled communication or numerical approximation is needed to exhibit the gap.
+
+The two actual errors in the predicted zero differences are exactly $17|q-7/17|$ and $16|p-9/16|$. An error budget of $\delta$ in each confines the observed frequencies to within $\delta/17$ and $\delta/16$, respectively. Thus even approximate accuracy of those two comparisons carries quantitative information about behavior. If a single person deliberately mixes both actions, optimality also identifies that person's conjecture about the opponent. Positive population frequencies alone do not imply deliberate mixing by every participant.
+
+\subsection{Weak conformity, universal compliance and solvability}
+A game is solvable in Nash's terminology if all equilibrium strategies can be interchanged across equilibria. Then $E=\prod_i S_i$, where $S_i$ is the projection on player $i$. If the opposing vector belongs to the corresponding product, each $s_i\in S_i$ is optimal. It remains optimal under any uncertainty over these permitted vectors, by averaging.
+
+The stronger claim that \emph{every} maximizing reply stays inside the prediction requires $\BR_i(x_{-i})=S_i$ at every $x\in E$. That reverse inclusion is precisely the closure under ties in Nash's strong solution (\hyperlink{cite.N51}{Nash}, \hyperlink{cite.N51}{1951}, pp.~290--291). It is not required by weak conformity. Strong solvability implies that each factor contains a pure strategy, hence the product contains a pure equilibrium. In two-player zero-sum games that yields a saddle. The converse fails for Row's matrix $\left(\begin{smallmatrix}0&0\\-1&1\end{smallmatrix}\right)$ with Column receiving its negative. Top and Left form a saddle, but against Top both columns tie. Switching to Right makes Bottom strictly preferable.
+
+\subsection{Even a strict equilibrium may predict the wrong population}
+To remove tie breaking, give both players actions H, T and Safe. Against H or T the Row player wins one for matching and Column wins one for differing. A binary action pays zero against Safe. Safe pays $c=1/2+d$ against either binary action and one against Safe, where $0<d<1/5$.
+
+If Row uses H at equilibrium, Column must use H with probability at least $c>1/2$. That in turn requires Row to use T with probability at least $c$, forcing Column's T probability above one half. The other starting points follow the same cycle. Thus both choosing Safe is the unique equilibrium and a deviation there loses one.
+
+Set $r=(1-d)/2$. Draw types independently from $q=(r,r,d)$ in each role. A type takes its namesake action. The following are subjective conditional probabilities of opposing H, T and Safe.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Type & H & T & Safe\\ \midrule
+Row H or Column T & $r+2d$ & $r-2d$ & $d$\\
+Row T or Column H & $r-2d$ & $r+2d$ & $d$\\
+Either Safe type & $r$ & $r$ & $d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Every entry is positive. The binary type's expected winning probability is $r+2d$. Safe would pay $(1-d)c+d=1/2+3d/2-d^2$. The strict margin is $d^2$. Safe types also strictly prefer their named choice. All actual choices are uniquely optimal under the respective beliefs.
+
+Multiply each conditional vector by the probability of its own type to obtain a subjective prior for each role. Both have the correct marginals because the opposite errors cancel. Both assign positive probability to every state. The game, the belief systems and rationality can be common knowledge because the comparisons hold at every state. The objective independent matching law is not common knowledge and the subjective priors differ. The distinction is essential.
+
+Every individual's total variation error is at most $2d$. Yet the joint probability of both choosing Safe is $d^2$, so the joint outcome law is $1-d^2$ away from the unique equilibrium. With $d=0.01$, one match in ten thousand yields both Safe in expectation. The example varies the game as $d$ shrinks. It does not violate continuity at a fixed game with a unique equilibrium. The types here do not share a common prior. Without a common prior, common knowledge of rationality yields only rationalizable play (\hyperlink{cite.BD}{Brandenburger and Dekel}, \hyperlink{cite.BD}{1987}), and an equilibrium of a generic game is robust to small amounts of incomplete information with differing priors only if it is the unique rationalizable profile (\hyperlink{cite.OT}{Oyama and Tercieux}, \hyperlink{cite.OT}{2010}). In this game H and T are rationalizable, so the unique strict equilibrium is not robust in that sense. The example makes the size of the failure explicit.
+
+There is a sharp threshold for this table. If each binary action used is optimal for some belief at distance $\eta<d$ from the true opposing distribution, that action's actual winning event must have probability at least $1/2+d-\eta>1/2$. The same cycle forces both Safe. At $\eta=d$ a shift of $d$ toward the winning letter in a fair binary population makes Safe tie. For $\eta>d$ a slightly larger shift gives strict preference. The full-support construction above is one explicit way to obtain balanced forecasts and strict choices.
+
+\lead{Large losses require a separate argument.} In the small-error family the probability error can be large while regret is small. To make regret large, introduce $k\ge3$ cyclic labels and set $1/k<c<1$. In this game Safe pays $c$ against every choice, including Safe. Losing labels pay zero. Row's label $j$ wins against $j$ and Column's $j$ wins against $j-1$. Any label used in equilibrium would propagate around the cycle and require $k$ probabilities each at least $c$. Thus only both Safe survives. Draw both role types uniformly and independently from $k+1$ actions. A label type assigns mass $\theta>c$ to its winning target and the residual uniformly over all actions, with $\theta<1$. Safe types tilt toward Safe. These targets are permutations, so average forecasts are exact. Each type strictly optimizes. Actual payoffs are $c/(k+1)+k/(k+1)^2$. Taking $c$ toward one as $k$ grows makes the gain from switching to Safe approach one. Conditional forecast errors are now large.
+
+\subsection{Accurate returns can leave beliefs entirely wrong}
+There is also a converse identification issue. Let actions be $-1,0,1$, with costs $C(-1)=2$, $C(0)=0$, $C(1)=1$. Payoffs are $3ab-C(a)$ and $-3ab-C(b)$. Each player can secure zero. The sum of expected payoffs is minus the expected costs, so the only equilibrium is $(0,0)$, strict. Both could believe the other chooses $-1$ or 1 with equal probability. That belief and certainty of zero have the same mean, so both players would get the entire payoff list $(-2,0,-1)$ right. Their conjectures assign zero probability to the actual opposing action. This statement concerns the information in returns alone.
+
+For a player's payoff matrix $M$ with a column for each joint opposing action, an unrestricted belief $q$ produces $Mq$. All such beliefs are identified by these returns if and only if adjoining a row of ones to $M$ gives full column rank. Otherwise a nonzero null vector has zero sum. Its normalized positive and negative parts are disjoint probability laws with identical returns. Restricting admissible beliefs to product laws can restore identification, so necessity of full rank is for unrestricted laws.
+
+\section{Can rational experience generate accurate returns?}\label{learn}
+\subsection{An impossibility with identical records}
+Players 2 and 3 choose labels $0,1,2$ and earn one when they agree. Player 1's Safe pays $c\in(0,1)$ and Test pays $0,c/2,1$ according to player 2's label. Assume the table is known and only realized payoffs are seen. In both strict equilibria $(\text{Safe},0,0)$ and $(\text{Safe},1,1)$ even the complete vector of realized payoffs is $(c,1,1)$ forever. The true returns to Test differ. For any estimate $Z$ based on this record, the triangle inequality gives
+$\EE|Z|+\EE|Z-c/2|\ge c/2$. The smallest worst expected absolute error is $c/4$, attained by the midpoint. Even knowledge that a strict equilibrium is being played cannot identify this value.
+
+With label 2 the same Safe records conceal a strict gain $1-c$. The latter profile fails the equilibrium test. For unknown fixed label 0 or 2 over $T$ dates, the probability $z$ of ever testing is identical across the two environments, by coupling random seeds up to the first test. Cumulative loss against the informed optimum is at least $zc$ in the low case and $(1-z)T(1-c)$ in the high one. Testing immediately with probability $z$ and exploiting the result, otherwise always taking Safe, attains both bounds. Equating them gives the minimax loss $cT(1-c)/(c+T(1-c))$. Its time average vanishes. This example establishes an information cost without ruling out learning.
+
+\subsection{A rational decision never to experiment}
+Consider instead an indifferent opponent who independently plays H each round with one of two fixed probabilities, $1/4$ and $3/4$. The learner receives $1/2$ from Safe and an indicator of H from Test. Only the chosen payoff is observed. Assign the high case prior probability $1/20$ and discount future rewards by $9/10$ per period. Every observed Safe payoff leaves the posterior unchanged.
+
+Give a first Test the extra benefit of revealing the environment perfectly after the choice. Relative to always taking Safe, the low case costs $1/4$ now and permits no future improvement. The high case gains at most $1/4$ per period, worth $5/2$ including today. The upper bound on the expected incremental value is
+\[
+                  \frac{19}{20}(-1/4)+\frac1{20}(5/2)=-9/80 .
+\]
+For a randomized first-test date $\tau$ counted from zero, multiply this bound by $\EE[(9/10)^\tau\ind_{\{\tau<\infty\}}]$. Strict loss follows for any positive chance of testing. A rational learner therefore declines to experiment forever. In the high environment, a possibility given positive prior weight, the foregone gain is $1/4$ every round.
+
+The information protocol, prior and discount factor are assumptions of the present test. Nash specifies none of them in the passage. The example disproves a general route from rational experimentation to successful learning. It does not satisfy the successful-learning premise itself. The possibility of rational incomplete learning has substantial prior work (\hyperlink{cite.BL}{Brezzi and Lai}, \hyperlink{cite.BL}{2000}).
+
+\subsection{Even a long private record can mislead}
+Suppose a learner faces fresh independent opponents drawn from a fixed unknown product profile $q$ each time. Let $L_a(q)$ be the law of the observed payoff from action $a$. Under a policy sampling exactly the actions in $S$ infinitely often and never sampling others, the return $\mu_b(q)$ can be consistently estimated for every $q$ if and only if
+\[
+     [L_a(q)=L_a(q')\text{ for all }a\in S]\ \Longrightarrow\
+                      \mu_b(q)=\mu_b(q').
+\]
+Necessity follows by conditioning on successive histories. The entire record has the same law under the two profiles. For sufficiency fit a product profile minimizing discrepancy from the observed empirical payoff distributions, using increasingly fine grids. The law of large numbers at predictable visits gives consistent frequencies. Compactness gives convergent subsequences of fitted profiles. Each limit reproduces the observed laws, hence the same target return. This is an application of signal-law reasoning in partial monitoring (\hyperlink{cite.Perchet}{Perchet}, \hyperlink{cite.Perchet}{2011}).
+
+Freshness matters. Suppose the opponent follows a four-period word with either one H or three H's and a uniform random phase. Independently choose a Row participant uniformly from four on every date. Assign each a distinct calendar residue by an independent random rotation. Each tests only on their own residue and takes Safe otherwise. Every individual uses both actions infinitely often. The complete random role streams are independent. Pooled joint frequencies converge to the product. But each person sees exactly one bit of the word, repeated forever. With Safe paying $1/2$, guessing the high-frequency environment on seeing H minimizes the equal-prior error and makes both errors $1/4$. Thus even the best worst-case classification error is $1/4$. This is a sampling design, with no claim that these schedules are optimal decisions.
+
+A different construction tests raw private averages. With $m\ge2$, let one role guess the other's binary letter, earning one for matching. There are $U=m^4+m^2+1$ people of one type and $V=m(m^2+1)$ of a second. A fresh signal is H with probability $p=m/(m+1)$ and the indifferent opponent follows it. Select a guesser uniformly. Put $D=(m^2+1)(m+1)$.
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Type & $\Pr(\text{guess H}\mid\text{H})$ & $\Pr(\text{guess H}\mid\text{L})$ & Overall H rate & Win rate on either guess\\ \midrule
+$U$ & $1/U$ & $(m^2+1)/U$ & $1/(m^3+1)$ & $m/(m^2+m+1)$\\
+$V$ & $(D-1)/D$ & $m^3/D$ & $m^2/(m^2+1)$ & $(m^2+m+1)/(m+1)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two columns average to $1/(m+1)$ in either signal state. Aggregate actions are independent. Within each row divide the H wins by H guesses and the L wins by L guesses. The two rates coincide. All private guess-outcome cells occur at positive frequencies. Yet always guessing H improves aggregate payoff by $m(m-1)/(m+1)^2$, approaching one. Maximizing the historical means in this example is a weak test. A player exploiting the signal or the full table could do better.
+
+\subsection{A constructive route to accuracy}
+Assume one continuing learner per role, finite actions, rewards in $[0,1]$ and simultaneous choices. At time $t$, independently explore with probability $t^{-1/2}$, drawing uniformly from the player's $k_i$ actions. Otherwise use an action with highest previous estimate. Opponents cannot react to the current private exploration draw. For one action let $I_t$ indicate its deliberate exploration, $\pi_t=1/(k_i\sqrt t)$ and $Y_t$ be its reward against the realized opposing actions. The observable estimator and its target are
+\[
+      M_T=\frac1T\sum_{t\le T}I_tY_t/\pi_t,\qquad
+      C_T=\frac1T\sum_{t\le T}Y_t .
+\]
+The comparison holds past opponents' realized actions fixed. It does not predict the history induced by a different policy. Weighting by inverse sampling probability is standard in bandit methods (\hyperlink{cite.Auer}{Auer et~al.}, \hyperlink{cite.Auer}{2002}), and Hart and Mas-Colell use it with decreasing exploration to estimate the average payoffs of unplayed actions (\hyperlink{cite.HMC}{Hart and Mas-Colell}, \hyperlink{cite.HMC}{2001}).
+
+Conditioning on the past and the current opposing actions gives the differences $(I_t/\pi_t-1)Y_t$ mean zero and second moment at most $k_i\sqrt t$. Cross terms vanish. Thus $\EE[(M_T-C_T)^2]\le k_i/\sqrt T$. At $T=j^4$ the probabilities of exceeding any fixed positive error are summable. Both numerators are nondecreasing, and the target numerator increases by at most $(j+1)^4-j^4$ between such dates. Squeezing by the adjacent endpoints extends convergence almost surely to all dates. The expected number of explorations is at most $2\sqrt T$. The same subsequence argument gives zero limiting exploration share.
+
+If the empirical joint law converges to a product profile $x$, all $C_T$ converge to the required action returns. With two players convergence of the two individual frequencies suffices. A strictly inferior action eventually cannot be selected in exploitation, hence has zero limiting frequency. This proves equilibrium of the limit. No equilibrium forecast is an input. The procedure assumes a suitable limit and an exploration policy. It proves neither convergence of all play paths nor the incentive to adopt that policy. This is the difference between a sufficient mechanism and an assumption of successful learning.
+
+\section{How much does symmetry cost?}\label{balance}
+The first ranked test asks how much welfare a team can achieve when members are required to randomize similarly. The requirement is external to equilibrium. The example also separates the best independent assignment from the best assignment that no player wants to change.
+
+Let $n=2m$ people independently choose 1 with probabilities $p_i$, earning one each exactly when their sum of actions $K$ equals $m$. Write $W=\Pr(K=m)$, $x_i=2p_i-1$, $\mu=n^{-1}\sum x_i$, $M=n^{-1}\sum x_i^2$ and $V=M-\mu^2$. Here $V$ measures dispersion of the players' biases. It differs from the variance of $K$. The latter equals $n(1-M)/4$. For $0\le d\le1$ define
+\[
+ B_m(d)=4^{-m}\sum_{j=0}^{m}
+ \binom{2j}{j}\binom{2m-2j}{m-j}d^{2j}.
+\]
+
+\begin{thm}[Exact balance with bounded heterogeneity]\label{bal}
+If $\max_i p_i-\min_i p_i\le d$, then
+\[
+                 W\le B_m(\sqrt V)\le B_m(d).
+\]
+Equality in the first bound holds precisely at a centered split with half of the probabilities $(1+\sqrt V)/2$ and half $(1-\sqrt V)/2$. Equality in the outer bound requires and is attained by the corresponding split at $d$.
+\end{thm}
+\begin{proof}
+Use brackets for averaging over $0\le t\le2\pi$. For every $z>0$,
+\[
+ W=\left\langle\prod_i(p_i z e^{it}+(1-p_i)e^{-it}/z)\right\rangle .
+\]
+A term with $K$ ones has frequency $2K-n$ and carries $z^{2K-n}$. Only the balanced terms survive. At $z=1$ a pair of complementary biases $\pm d$ contributes $\cos^2t+d^2\sin^2t$. The centered split consequently has mass $\langle(\cos^2t+d^2\sin^2t)^m\rangle=B_m(d)$. Expanding and using the even moments
+$\langle\cos^{2a}t\sin^{2b}t\rangle=(2a)!(2b)!/[4^{a+b}a!b!(a+b)!]$ gives the polynomial above.
+
+Put $P=n^{-1}\sum p_i^2$ and $Q=n^{-1}\sum(1-p_i)^2$. If either is zero, $W=0$ and the result is strict. Otherwise choose $z^4=Q/P$. The triangle inequality followed by arithmetic-geometric averaging of the squared moduli gives
+\[
+ W\le H(S,D)=\left\langle\left(\frac{S+D\cos(2t)}2\right)^m\right\rangle,
+ \qquad S=4\sqrt{PQ},\quad D=1-M .
+\]
+The adjusted radius removes a penalty from an off-center mean that a unit-radius comparison cannot isolate. Since $4P=1+M+2\mu$ and $4Q=1+M-2\mu$,
+\[
+ S^2=D^2+4V,\qquad (1+V)^2-S^2=\mu^2(2-M-V)\ge\mu^4.
+\]
+Thus $S\le1+V$ and $D\le1-V$. One cannot increase $D$ inside the integrand when the cosine is negative. Instead expand the average. Odd cosine moments vanish and even moments are positive. The resulting polynomial is nondecreasing in both nonnegative arguments and strictly increasing in $S$. Hence
+$H(S,D)\le H(1+V,1-V)=B_m(\sqrt V)$. The range of the $x_i$ has length at most $2d$. The mean square distance to its midpoint bounds $V$ above by $d^2$. All coefficients of $B_m$ are positive.
+
+Equality forces $\mu=0$, whence $z=1$. The squared moduli $\cos^2t+x_i^2\sin^2t$ must coincide almost everywhere, forcing equal $|x_i|$. Their mean is zero, giving the split including the degenerate fair case. Strict increase of $B_m$ completes the equality argument.
+\end{proof}
+
+\lead{Incentives.} Regret here is the largest gain that any one player can obtain by a unilateral change. Differentiation in a single probability gives the gain from using 1 instead of 0. At the split the gradients have equal magnitude and opposite signs across groups by symmetry. Differentiating along the split shows that each magnitude is $2B_m'(d)/n$. The regret at the optimum is therefore
+\[
+                    r(d)=(1-d)B_m'(d)/n .
+\]
+For every interior $d$ the optimum is vulnerable to a unilateral improvement. At a regret budget $\varepsilon$ the envelope is attainable exactly when $\varepsilon\ge r(d)$. At smaller budgets compactness and the equality cases give a strict gap. The largest probability of balance attainable at a regret budget below $r(d)$ is not determined here.
+
+\begin{center}
+\tagline{Table 5. Best probability of exact balance under a spread constraint (four decimals, rounded half up)}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Players & $d=0$ & $d=1/4$ & $d=1/2$ & $d=1$\\ \midrule
+2 & 0.5000 & 0.5313 & 0.6250 & 1.0000\\
+4 & 0.3750 & 0.3921 & 0.4609 & 1.0000\\
+10 & 0.2461 & 0.2551 & 0.2902 & 1.0000\\
+20 & 0.1762 & 0.1823 & 0.2053 & 1.0000\\
+50 & 0.1123 & 0.1160 & 0.1301 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For ten players, $B_5(0)=63/256$ and $B_5(1/2)=76075/262144$. A central planner assigning a uniformly random set of exactly five people to play 1 can achieve success one with identical marginal probabilities $1/2$. Such a lottery correlates the actions. The independent fair profile attains only $63/256$. Distinct assigned roles also permit a deterministic balanced equilibrium without correlation. The cost here is the joint requirement of independence and similar probabilities.
+
+\lead{Why the variance claim is specific.} The exact-count game is familiar in multi-agent learning (\hyperlink{cite.Cast}{Castellini et~al.}, \hyperlink{cite.Cast}{2019}). Baillon, Cominetti and Vaisman use the Fourier integral on the unit circle and identify the complementary half-and-half splits as extremal (\hyperlink{cite.BCV}{Baillon et~al.}, \hyperlink{cite.BCV}{2016}). Applying their comparison at $z=1$, with one further use of the inequality between arithmetic and geometric means, gives $B_m(\sqrt M)$, which agrees with our bound when $\mu=0$. The gain from optimizing the auxiliary radius is the replacement of $M$ by $M-\mu^2$. It yields an exact bound for an interval of allowed probabilities whose location is free. It does not say that the same split is available within every prescribed shifted interval.
+
+\section{Selection, sensitivity and the cost of extra assumptions}\label{selection}
+\subsection{Continuity as an additional forecasting condition}
+Test 9 asks what happens if a forecaster must choose one strategy profile continuously as payoffs change. Nash discusses deduction and conformity within a given game. Using a continuous map in a proof of existence does not require the selected equilibrium to vary continuously across games. The following result measures the cost of imposing that additional requirement.
+
+For a normalized game write $R(G,x)$ for maximum regret. Measure distances between games by the largest change of a payoff entry. For $n=2m$ and $t\in[-1,1]$, award each player $1-|t|$ for matching the majority of the other $n-1$ choices and $|t|$ for choosing the favored action, A at positive $t$ and B at negative $t$. The favored unanimous outcome gives each player one. For $|t|<1/2$ both unanimous outcomes are strict equilibria and their hybrids can fail. Hence these games need not be solvable in Nash's sense.
+
+\begin{prop}[Regret cost on the majority path]\label{path}
+Let $t\mapsto(p_1(t),\dots,p_n(t))$ be continuous on $[-1,1]$, where $p_i(t)$ is player $i$'s independent probability of A in the game at $t$. The infimum over such assignments of the worst regret, $\sup_t\max_i R_i$, is
+\[
+ C_n=\max_{0\le r\le1/2} r H_n(r),\qquad
+ H_n(r)=1-2\Pr\{\operatorname{Bin}(n-1,r)\ge n/2\}.
+\]
+Every continuous assignment incurs strictly more than $C_n$. In particular $C_2=1/8$ and $C_n\to1/2$ along even $n$.
+\end{prop}
+\begin{proof}
+The function $rH_n(r)$ vanishes at $r=0$ and at $r=1/2$ and is positive between them, so it has an interior maximizer $r$. At $t=-1$ a probability of A at least $r$ costs at least $r>C_n$. At $+1$ the symmetric restriction holds. If the maximum A probability at zero is above $r$, continuity gives a negative date at which the maximum equals $r$. The other probabilities are at most $r$. Coupling with independent uniforms bounds the opposing majority probability by the binomial tail. A player at $r$ gains at least
+$r[|t|+(1-|t|)H_n(r)]>C_n$ by choosing B. Otherwise the minimum crosses $1-r$ at a positive date and the other action gives the same bound.
+
+Let all players' probabilities rise linearly from zero to one over $[-h,h]$, constant outside. The disfavored probability is at most one half and regret is at most $C_n+h/2$. Taking $h$ to zero proves the infimum. For two players maximize $r(1-2r)$. For each $r<1/2$ the binomial tail vanishes with $n$, giving the limit. A constant fair forecast always has regret at most one half in normalized binary games.
+\end{proof}
+
+Add a Lipschitz cap $L$, meaning that $\max_i|p_i(t)-p_i(t')|$ is at most $L$ times the payoff distance between the games at $t$ and $t'$. Under the largest-entry metric the games at $t>0$ and $-s<0$ are $\max(t,s)$ apart. The exact minimum on this path is then
+\[
+ \max_{0\le r\le1/2} r[z+(1-z)H_n(r)],
+ \qquad z=\min\{1,(1-2r)/L\},
+\]
+using $z=1$ at $L=0$. The games at $-z$ and $z$ have payoff distance $z$. If all probabilities at $-z$ were below $r$ and all at $z$ above $1-r$, they would move by more than $Lz$. A crossing at distance at least $z$ from zero or an endpoint loss gives the lower bound. The common rule $\clip((1+Lt)/2,0,1)$ attains it. The 2026 seminar abstract by Neyman already reports a maximal cost of $1/8$ over paths of symmetric two-by-two games and larger obstructions with more players (\hyperlink{cite.Ney}{Neyman}, \hyperlink{cite.Ney}{2026}). The present comparison concerns this particular family and its sensitivity constraint.
+
+\subsection{What changes on the solvable domain?}
+For fixed finite action lists and every $\varepsilon>0$, a continuous product prediction with regret at most $\varepsilon$ exists on the full class of normalized solvable games. Here is a proof that also explains the change in conclusion.
+
+Let $\rho$ be the sum of marginal total variation distances and $d$ the maximum payoff-entry metric. Changing one coordinate at a time gives
+\[
+ |R(G,x)-R(H,y)|\le2d(G,H)+2\rho(x,y).
+\]
+For each solvable $G$ choose $0<r_G<\varepsilon/8$ such that every equilibrium of a game within $r_G$ lies within $\varepsilon/8$ of $E(G)$. Compactness of strategy space and closed graph suffice. Extract a countable subcover of the relative balls of radius $r_G/4$. For centers $G_j$ select $x_j\in E(G_j)$, write $r_j=r_{G_j}$ and use weights
+\[
+ w_j(H)=2^{-j}(1-4d(H,G_j)/r_j)_+,\qquad
+ F(H)=\frac{\sum_j w_j(H)x_j}{\sum_j w_j(H)} .
+\]
+Uniform convergence of both series and a positive denominator give continuity. Among active indices at $H$, choose $j$ with radius exceeding half the active supremum. Every active $G_k$ is within $3r_j/4$ of $G_j$. All active $x_k$ are therefore close to the same convex set $E(G_j)$. Replacing each by a nearest point of this set moves their average by at most $\varepsilon/8$ and puts it in $E(G_j)$. The displayed estimate bounds regret at $H$ by $5\varepsilon/16$. This is an explicit instance of Cellina's theorem that an upper semicontinuous correspondence with convex values on a compact metric space has, for every $\varepsilon>0$, a continuous function whose graph lies within $\varepsilon$ of its graph (\hyperlink{cite.Cellina}{Cellina}, \hyperlink{cite.Cellina}{1969}); see also \hyperlink{cite.DK}{Dzedzej and Kryszewski} (\hyperlink{cite.DK}{2012}).
+
+\lead{Probability error has a different answer.} If $K$ is the number of pure joint outcomes, the best worst-case total variation distance from a continuous product prediction to the nearest equilibrium law is $1-1/K$, even on the strongly solvable class. At the zero table some outcome has predicted probability at most $1/K$. Give each player a small positive bonus for their component of that outcome. The unique strict equilibrium is now its point mass. Continuity gives the lower bound as the bonus shrinks. The uniform product law always overlaps any equilibrium law by at least $1/K$, giving the upper bound. The rules optimizing regret and probability distance need not coincide.
+
+Even without continuity, define $J(P)=\sup_t\limsup_{s\to t,\ s\ne t}\TV(P_s,P_t)$ for exact product predictions on the majority path. The proof in the repository file \texttt{proofs/majority\_path\_jump.md} gives $\min J=1-2^{-n}$, attained by favored unanimity off zero and independent fair play at zero. If $J<1$, the selected payoff falls to one half for every player somewhere. These are consequences of demanding a single selection on the entire path. They impose no failure of pointwise existence.
+
+\subsection{Additional strategic tests and their limits}
+\lead{Recombination and labels.} Give all players one except at all ones, where all receive zero. The $n$ profiles with a single 1 each are equilibria for $n\ge3$. Any hybrid from fewer than $n$ such sources retains a zero. Combining all sources can give everyone regret one. Closure under all substitutions within the enlarged family remains sufficient. Separately, a permutation-respecting point rule distributes mass uniformly over $k$ identical options. Replacing one option by $k^3$ identical copies changes its merged mass from $1/k$ to $k^3/(k^3+k-1)$. The payoff and the projected equilibrium correspondence have not changed.
+
+\lead{Location and welfare.} In the all-ones loss example $R=\prod p_i$ and the maximum-coordinate distance to $E$ is $\min p_i\le R^{1/n}$, with equality at equal probabilities. In any one fixed finite game a compactness argument gives distance tending to zero with regret. Across games let mutual cooperation pay $1-a$, mutual defection $a$, and one-sided defection pay one to the defector and zero to the other, $0<a<1/2$. Defection always improves by $a$. Cooperation stays distance one from the unique equilibrium as its regret vanishes and both equilibrium players forgo $1-2a$. In a separate exact $4\times4$ construction, a transfer below $4\cdot10^{-12}$ at one outcome changes both unique fully mixed equilibrium payoffs from about $0.015$ to $0.985$ while preserving each player's ranking of all outcomes. The exact rational tables are in the repository file \texttt{code/payoffs.csv}, and \texttt{one\_cell\_transfer.py} verifies the pair. Pointwise continuity at a unique equilibrium gives no uniform modulus over varying games (\hyperlink{cite.EY}{Etessami and Yannakakis}, \hyperlink{cite.EY}{2010}).
+
+\lead{Beliefs and timing.} Two independent fair opposing coins differ with probability one half. A player believing they always coincide gets both marginals right but takes a sure $1/3$ rather than betting on a difference, losing $1/6$. Knowing independence removes that example. In a separate entry game, staying out pays $(1,2)$, fighting an entrant pays $(0,0)$ and accommodating pays $(2,1)$. Out and Fight is a complete-plan equilibrium, though after entry the incumbent gains one by accommodating. Credibility in every continuation is stronger than the initial unilateral test.
+
+\lead{Adjustment.} For payoff differences $2q-1$ and $1-3p$, simultaneous pure best replies cycle from $(0,0)$ to $(0,1)$, $(1,1)$, $(1,0)$ and back. Both average probabilities are $1/2$. The unique equilibrium is $(1/3,1/2)$ and Column's gain at the averages is $1/4$. This process differs from iterating Nash's own map. A computed three-player two-cycle of that map has gain $0.99$ at 800 actions per player (\texttt{nash\_map\_cycles.py}). Nonconvergence of the Nash map has a documented earlier example (\hyperlink{cite.Becker}{Becker et~al.}, \hyperlink{cite.Becker}{2007}).
+
+\lead{Observation and institutions.} If only one pure profile with payoff $c$ is ever observed, assigning a counterfactual payoff $c+g$ realizes any permissible $g\in[0,1-c]$. No amount of repetition of the same record identifies $g$ without further information. Likewise, a feasible bargaining menu does not determine its own protocol. If a proposer selects a split $(j/k,1-j/k)$ with $1\le j<k$ and the responder simultaneously accepts or rejects without seeing the proposal, acceptance strictly dominates rejection for zero. The proposer takes $(k-1)/k$. Reversing the roles shifts player 1's payoff by $1-2/k$.
+
+
+\section{A boundary case in the later bargaining theory}\label{barg}
+The 1953 threat model shows why continuity matters when the strategy spaces can be infinite-dimensional. Nash's formal description admits compact convex metrizable strategy spaces and bilinear fallback payoffs. His proof subsequently uses continuity of the disagreement pair in the threats (\hyperlink{cite.N53}{Nash}, \hyperlink{cite.N53}{1953}, pp.~129--130, 135). In infinite dimensions this requires attention to the topology.
+
+\subsection{What fails without joint continuity}
+Let a pure rank $i=0,1,\dots$ have coordinate $x_0=0$, $x_i=1/i$ for $i>0$. Mixed choices are countably additive probabilities on this compact set with the weak topology. They can be represented by coordinates for the masses on positive ranks. All finite partial sums must be at most one, and the remaining mass goes to zero. These conditions give a compact convex metrizable set. Coordinate convergence gives weak convergence since continuous functions on the tail are uniformly close to their value at zero.
+
+Write $W(i,j)$ for one when $i>j$, one half on a tie and zero otherwise. Put $z_i=\ind_{\{i=0\}}$. Fallback payoffs are $p(i,j)$ and $p(j,i)$, extended by independent expectation, where
+\[
+ p(i,j)=\frac{2-x_i-x_j+4(z_i+z_j)-2z_i z_j+4W(i,j)}{24}.
+\]
+The attainable cooperative set is the nonnegative unit triangle. The fallback pair belongs to it and leaves positive surplus. Against every fixed rank $j$, $p(0,j)-p(i,j)\ge1/(24i)>0$ for $i>0$, so both fallback players strictly prefer rank zero. Nevertheless $p(0,j)\to6/24$ as $j\to\infty$ while $p(0,0)=10/24$. The payoff pair fails the continuity used later.
+
+With expected disagreement payoffs $d_1,d_2$, maximizing the product of gains splits the remaining surplus equally. Thus the negotiated payoffs are
+\[
+ Q_1=(1+d_1-d_2)/2=5/12+\EE W(i,j)/6,\qquad Q_2=1-Q_1.
+\]
+The negotiated payoff is thus a version of the classical game in which each player names an integer and the larger number wins, which has no value. Against any opposing distribution, sufficiently high finite ranks win with probability arbitrarily close to one. Each player has a payoff supremum of $7/12$, while at least one earns at most one half. The threat game has no equilibrium, and no $\varepsilon$-equilibrium for any $\varepsilon<1/12$. Identical mixtures are $1/12$-equilibria. Every finite truncation has the highest-rank pair as its unique threat equilibrium, yet these profiles converge to a non-equilibrium. The literal list of assumptions is therefore not sufficient if continuity is omitted. Reading that continuity into the model expressly excludes the example.
+
+\subsection{Why a unique product maximum cannot establish unique play}
+In the demand model a pair $(x,y)$ succeeds with probability $h(x,y)$, so payoffs are $xh$ and $yh$. A positive global maximum of $xyh$ implies unilateral optimality by canceling the other positive demand. The converse requires more. At an interior equilibrium of $h_k=\exp(-kF)$ the separate conditions are $kxF_x=kyF_y=1$. Solving these conditions need not maximize $xyh_k$ globally.
+
+The construction uses $f(t)=\exp(t-1/t)$ and $g(t)=\exp(t-1/t^2)$ for $t>0$, both zero otherwise. Enumerate the dyadic rationals $a_j\in(1/2,1)$ by increasing reduced denominator $2^{m_j}$ and then numerator. Put
+\[
+ \begin{aligned}
+ D_a(x,y)&=f(8(x-a))f(8(y-1+a)),\\
+ F(x,y)&=g(x+y-1)+\sum_{j\ge1}2^{-j}\exp(-2^{4m_j}/4096)
+              [D_{a_j}(x,y)+D_{a_j}(y,x)] .
+ \end{aligned}
+\]
+This one symmetric smooth function is fixed while $k$ varies. Separate strict concavity of the logarithms of positive payoffs gives unique best replies. The product has a unique maximizer for sufficiently large $k$, approaching the equal split. Yet, as $k$ grows without bound, the sets of pure equilibrium payoff pairs converge in Hausdorff distance to the whole segment $x+y=1$, $x,y\ge0$.
+
+The mechanism is local. Near a dyadic target $(a,b)$ with $b=1-a$, set $x=a+rv$ and $y=b+v$. Solve $kxF_x=1$ along each ray. As $k$ increases the solution has $v\to0$ and the ratio $yF_y/(xF_x)$ tends to $br^2/a$. The limit crosses one at $r=\sqrt{a/b}$, so for large $k$ some ray satisfies both conditions. Both payoffs have strictly concave logarithms in the own demand, so the point is a pure equilibrium. Near the target the earlier terms and all mirror terms are inactive, and the designated dyadic term dominates the base derivative and the rapidly weighted later terms. Density and symmetry give all limiting splits. The full proof, including the uniform estimates and global maximum, is in the repository file \texttt{proofs/demand\_smoothing\_proof.md}. This challenges uniqueness from a particular interpretation of regularity. A rule depending only on $x+y$ would impose an additional restriction and exclude the example. Depending on the perturbation, limits of equilibria of smoothed demand games are known to be the Nash solution or the entire frontier (\hyperlink{cite.Rach}{Rachmilevitch}, \hyperlink{cite.Rach}{2025}). Duman and Trockel show that stability results analogous to Nash's hold for every generalized Nash solution (\hyperlink{cite.DT}{Duman and Trockel}, \hyperlink{cite.DT}{2025}). The present family adds one fixed smooth symmetric function with both features at once.
+
+\section{Conclusion}
+A player who can calculate an equilibrium still faces two questions. What will the other players actually do, and what evidence would reveal a profitable action that has never been tried? The first question concerns prediction and the second concerns learning. The fixed-point theorem answers a different question about simultaneous optimality in a specified mathematical game.
+
+Nash's three existence arguments stand. The original texts contain a few printed slips, which can be repaired by checking an earlier version or enforcing conservation of chips. In the poker game, some statements about what a player can guarantee against a coalition do not hold as printed. A separate infinite-dimensional bargaining example shows where a continuity hypothesis is needed. None of this touches the existence of equilibrium in finite games. The analysis also gives measurable results about how much information a forecast assumes, how little a numerical update may reveal and how costly restrictions on independent play can be.
+
+For applied use, a prediction should identify its selection rule, the observations available before and after choice, and the error criterion. A welfare calculation should state whether correlated assignment or differentiated roles are permitted. A security claim should specify who may change plans together. These additions convert an ambiguous claim about rational behavior into distinct propositions that can be tested.
+
+\subsection{Two questions for further research}
+\lead{Can a forecast be distinguished from knowledge of a payoff?} A useful experiment would elicit both the predicted distribution of opposing actions and the expected return to each own choice. The game in Section~\ref{belief} with three signed actions permits disjoint beliefs with identical expected returns. Example 1 does not. Compare groups receiving only their realized rewards with groups seeing all counterfactual rewards. The relevant observable is the error on each alternative conditional on the action taken. Mean forecasts across the population can conceal exactly the discrepancy of interest. This is an experimental design suggested by the mathematics. No such participant data were collected here.
+
+\lead{How much welfare survives an incentive limit?} In the balance game, fix $n$ and cap the spread of probabilities by $d$. Theorem~\ref{bal} supplies a sharp upper bound and the exact regret needed for equality. For $0<\varepsilon<r(d)$ the next problem is to maximize $W$ subject to $R\le\varepsilon$. A promising test is whether an optimal profile can always be chosen with two complementary probabilities, or whether some intermediate spread and budget require a third distinct probability. The unconstrained equality case cannot answer that question.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this note was carried out by the author with the use of an AI system, Astra~6.2 (OpenAI), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI system was used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} The statements fall into five groups. \emph{Proved in the text:} Theorem~\ref{res}, Proposition~\ref{tie}, Theorem~\ref{bal}, Proposition~\ref{path}, and the unnumbered statements whose arguments are given in Sections~\ref{exist} to \ref{barg}. \emph{Proved in repository files:} four arguments are too long for the note and are written out in the repository, namely the isolation of the equilibrium component of the solo poker example, the contractibility of the set of strategies that are not strictly dominated, the value $\min J=1-2^{-n}$ on the majority path and the properties of the smooth demand family. \emph{Proved with computer assistance:} the security levels $s_1$, $s_2$ and $s_3$ for every $t\ge4$ rest on $197{,}376$ polynomial inequalities with nonnegative coefficients, checked by an exact program. The statements about the solo poker example and the equal-ante table rest on exact enumeration of all pure plans. The equilibrium sets of Table~4, the $4\times4$ transfer pair, the weak-mesh fixed point and the seven-sign example are checked by exact programs (Table~6). Sixteen Lean files compile with Lean~4.33.1. Twelve use Mathlib at revision \texttt{0df444a360eaa60ab8c11dca51a86af692955474}, and four need only the Lean core or its standard library. Their theorems use no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. They include the existence of an equilibrium in every finite game, Proposition~\ref{tie} in abstract form, the forecast test in Nash's first example, the two belief examples of Section~\ref{belief} and algebraic steps of Theorem~\ref{bal}. Eight files in \texttt{lean/historical} check steps of the original arguments; several of them take a fixed-point or degree statement as an explicit hypothesis. Theorem~\ref{res}, Theorem~\ref{bal} and Proposition~\ref{path} themselves are not formalized. \emph{Computed only:} the three-player two-cycle of Nash's map at 800 actions per player and the floating-point illustrations of the demand family. \emph{Statements about the sources:} what the original texts print is reported with page numbers from the dissertation, the 1950 note, the 1951 and 1953 articles and the joint chapter. Our account of the arguments of Brouwer and Kakutani is an interpretation.
+
+\textbf{Limits:} The printed slips do not affect Nash's theorems. Proposition~\ref{tie} is elementary. Theorem~\ref{res} concerns one player with the opponents fixed, payoffs scaled to $[0,1]$ and steps measured in total variation. Theorem~\ref{bal} bounds the probability of exact balance, and the best probability at a regret budget below $r(d)$ is not determined. The exact security levels in the poker game are for antes of at least four bets, and for the solo example the existence of equilibria outside the identified best-reply faces is not decided. Rows 5, 6, 11, 12, 13 and 16 of Table~3 rest on the arguments in the text, and the programs for those rows only restate their arithmetic. The program for Theorem~\ref{res} tests the lower bound for two to four actions only. The smooth demand family shows its effect only for very large $k$. Results of other authors are cited from the versions named in the reference list.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs, their saved outputs, the Lean files and the proof files are at \url{https://github.com/tatashbar/nash-early-papers-revisited}. Appendix~\ref{app:code} lists them by statement. The file \texttt{code/README.md} gives the command and the run time of each program, and \texttt{lean/README.md} gives the versions and the command that checks a Lean file.\par}
+
+\appendix
+\section{Programs, formal proofs and proof files}\label{app:code}
+All computations concern constructed games or published tables. The programs are in the folder \texttt{code} of the repository, with one saved output each in \texttt{outputs}. They use only the Python standard library and exact arithmetic, except the floating-point illustration \texttt{demand\_smoothing\_illustration.py}. The program \texttt{run\_all.py} runs them all and compares the outputs with the saved ones. The Lean files are in \texttt{lean}, and the written proofs in \texttt{proofs}.
+
+\begin{center}
+\tagline{Table 6. Where each statement is checked}
+\small
+\begin{tabularx}{\linewidth}{@{}L{.34\linewidth}Y@{}}
+\toprule
+Statement & Files\\ \midrule
+Theorem~\ref{res} and its example & \texttt{residual\_bound.py} (lower bound, two to four actions), \texttt{paper\_checks.py} (attaining mixtures)\\
+The three proof mechanisms, the limit map, identities of the 1951 map & \texttt{thesis\_bound.py}, \texttt{limit\_map\_controls.py}, \texttt{NashMapIdentities.lean}\\
+Existence in finite games & \texttt{NashExistence.lean}\\
+Weak mesh, seven-sign example & \texttt{weak\_mesh.py}, \texttt{WeakMesh.lean}, \texttt{singular\_examples.py}\\
+Tables 3 and 4, dominance & \texttt{strategic\_tests.py}, \texttt{BalanceAndDominance.lean}, \texttt{proofs/dominance\_and\_nerve.md}\\
+Solo poker example & \texttt{poker\_solo\_equilibrium.py}, \texttt{poker\_plan\_fibers.py}, \texttt{proofs/poker\_equilibrium\_component.md}\\
+Footnote 18, bluffing interval, seat I & \texttt{poker\_bluff\_seat1.py}\\
+Security levels for $t\ge4$ & \texttt{poker\_security.py}\\
+Equal-ante table & \texttt{poker\_partnerships.py}, \texttt{poker\_coalition\_values.py}\\
+Proposition~\ref{tie}, Nash's first example & \texttt{forecast\_learning.py}, \texttt{PredictedTies.lean}, \texttt{WeakConformity.lean}\\
+Belief examples & \texttt{strict\_equilibrium.py}, \texttt{cyclic\_labels.py}, \texttt{returns\_beliefs.py}, \texttt{StrictEquilibriumBeliefs.lean}, \texttt{ReturnsAndBeliefs.lean}\\
+Learning examples & \texttt{forecast\_learning.py}, \texttt{private\_records.py}, \texttt{private\_means.py}\\
+Theorem~\ref{bal}, Table~5, regret $r(d)$ & \texttt{balance\_bound.py}, \texttt{balance\_regret.py}, \texttt{paper\_checks.py}, \texttt{BalanceAndDominance.lean}\\
+Proposition~\ref{path}, $\min J$ & \texttt{majority\_path.py}, \texttt{proofs/majority\_path\_jump.md}\\
+Transfer pair, two-cycle & \texttt{one\_cell\_transfer.py}, \texttt{nash\_map\_cycles.py}\\
+Threat example; unreached decisions in the poker game (gain $3b/8$) & \texttt{bargaining\_threat.py}\\
+Smooth demand family & \texttt{proofs/demand\_smoothing\_proof.md}; floating-point illustrations in \texttt{proofs/extra/demand\_frontier\_check.py} and, for a simpler finite construction, \texttt{demand\_smoothing\_illustration.py}\\
+Reconstructions of the original fixed-point arguments & eight files in \texttt{lean/historical}, several of them conditional on stated fixed-point or degree hypotheses\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{Auer}
+Peter Auer, Nicol\`o Cesa-Bianchi, Yoav Freund, and Robert~E. Schapire.
+\newblock The nonstochastic multiarmed bandit problem.
+\newblock \emph{SIAM Journal on Computing}, 32\penalty0 (1):\penalty0 48--77, 2002.
+\newblock \doi{10.1137/S0097539701398375}.
+
+\bibitem{Aum}
+Robert~J. Aumann.
+\newblock Subjectivity and correlation in randomized strategies.
+\newblock \emph{Journal of Mathematical Economics}, 1\penalty0 (1):\penalty0 67--96, 1974.
+\newblock \doi{10.1016/0304-4068(74)90037-8}.
+
+\bibitem{AB}
+Robert Aumann and Adam Brandenburger.
+\newblock Epistemic conditions for {Nash} equilibrium.
+\newblock \emph{Econometrica}, 63\penalty0 (5):\penalty0 1161--1180, 1995.
+\newblock \doi{10.2307/2171725}.
+
+\bibitem{BCV}
+Jean-Bernard Baillon, Roberto Cominetti, and Jos\'e Vaisman.
+\newblock A sharp uniform bound for the distribution of sums of {Bernoulli} trials.
+\newblock \emph{Combinatorics, Probability and Computing}, 25\penalty0 (3):\penalty0 352--361, 2016.
+\newblock \doi{10.1017/S0963548315000127}.
+\newblock The result on complementary splits is Theorem~8 of the version arXiv:0806.2350v4.
+
+\bibitem{Becker}
+Robert~A. Becker, Subir~K. Chakrabarti, William Geller, Bruce Kitchens, and Micha{\l} Misiurewicz.
+\newblock Dynamics of the {Nash} map in the game of matching pennies.
+\newblock \emph{Journal of Difference Equations and Applications}, 13\penalty0 (2--3):\penalty0 223--235, 2007.
+\newblock \doi{10.1080/10236190601069275}.
+
+\bibitem{Bern}
+B.~Douglas Bernheim.
+\newblock Rationalizable strategic behavior.
+\newblock \emph{Econometrica}, 52\penalty0 (4):\penalty0 1007--1028, 1984.
+\newblock \doi{10.2307/1911196}.
+
+\bibitem{Bew}
+J\"org Bewersdorff.
+\newblock \emph{Luck, Logic, and White Lies: The Mathematics of Games}.
+\newblock A~K Peters/CRC Press, 2nd edition, 2021.
+\newblock Chapter~43, Three-person poker: Is it a matter of trust?, pages 451--464.
+\newblock \doi{10.1201/9781003092872-46}.
+
+\bibitem{BW}
+Jonas Bj\"ornerstedt and J\"orgen~W. Weibull.
+\newblock Nash equilibrium and evolution by imitation.
+\newblock IUI Working Paper 407, The Industrial Institute for Economic and Social Research, Stockholm, 1994.
+\newblock \url{https://www.econstor.eu/bitstream/10419/94705/1/wp407.pdf}.
+
+\bibitem{BD}
+Adam Brandenburger and Eddie Dekel.
+\newblock Rationalizability and correlated equilibria.
+\newblock \emph{Econometrica}, 55\penalty0 (6):\penalty0 1391--1402, 1987.
+\newblock \doi{10.2307/1913562}.
+
+\bibitem{BL}
+Monica Brezzi and Tze~Leung Lai.
+\newblock Incomplete learning from endogenous data in dynamic allocation.
+\newblock \emph{Econometrica}, 68\penalty0 (6):\penalty0 1511--1516, 2000.
+\newblock \doi{10.1111/1468-0262.00170}.
+
+\bibitem{Brouwer}
+L.~E.~J. Brouwer.
+\newblock {\"U}ber {A}bbildung von {M}annigfaltigkeiten.
+\newblock \emph{Mathematische Annalen}, 71\penalty0 (1):\penalty0 97--115, 1911.
+\newblock \doi{10.1007/BF01456931}.
+
+\bibitem{Cast}
+Jacopo Castellini, Frans~A. Oliehoek, Rahul Savani, and Shimon Whiteson.
+\newblock The representational capacity of action-value networks for multi-agent reinforcement learning.
+\newblock Preprint, arXiv:1902.07497, 2019.
+\newblock \url{https://arxiv.org/abs/1902.07497}.
+
+\bibitem{Cellina}
+Arrigo Cellina.
+\newblock Approximation of set valued functions and fixed point theorems.
+\newblock \emph{Annali di Matematica Pura ed Applicata}, 82\penalty0 (1):\penalty0 17--24, 1969.
+\newblock \doi{10.1007/BF02410784}.
+
+\bibitem{DGP}
+Constantinos Daskalakis, Paul~W. Goldberg, and Christos~H. Papadimitriou.
+\newblock The complexity of computing a {Nash} equilibrium.
+\newblock \emph{SIAM Journal on Computing}, 39\penalty0 (1):\penalty0 195--259, 2009.
+\newblock \doi{10.1137/070699652}.
+
+\bibitem{DT}
+Papatya Duman and Walter Trockel.
+\newblock Nash smoothing on the test bench: {$H_\alpha$}-essential equilibria.
+\newblock \emph{International Game Theory Review}, 27\penalty0 (1):\penalty0 article 2450012, 2025.
+\newblock \doi{10.1142/S0219198924500129}.
+
+\bibitem{DK}
+Zdzis{\l}aw Dzedzej and Wojciech Kryszewski.
+\newblock Selections and approximations of convex-valued equivariant mappings.
+\newblock \emph{Topological Methods in Nonlinear Analysis}, 40\penalty0 (2):\penalty0 381--414, 2012.
+\newblock \url{https://www.tmna.ncu.pl/static/published/2012/v40n2-09.pdf}.
+
+\bibitem{EY}
+Kousha Etessami and Mihalis Yannakakis.
+\newblock On the complexity of {Nash} equilibria and other fixed points.
+\newblock \emph{SIAM Journal on Computing}, 39\penalty0 (6):\penalty0 2531--2597, 2010.
+\newblock \doi{10.1137/080720826}.
+\newblock Extended abstract in the 48th Annual IEEE Symposium on Foundations of Computer Science, 2007, pages 113--123.
+
+\bibitem{FV}
+Dean~P. Foster and Rakesh~V. Vohra.
+\newblock Calibrated learning and correlated equilibrium.
+\newblock \emph{Games and Economic Behavior}, 21\penalty0 (1--2):\penalty0 40--55, 1997.
+\newblock \doi{10.1006/game.1997.0595}.
+
+\bibitem{FK}
+Drew Fudenberg and David~M. Kreps.
+\newblock Learning mixed equilibria.
+\newblock \emph{Games and Economic Behavior}, 5\penalty0 (3):\penalty0 320--367, 1993.
+\newblock \doi{10.1006/game.1993.1021}.
+
+\bibitem{FL}
+Drew Fudenberg and David~K. Levine.
+\newblock Self-confirming equilibrium.
+\newblock \emph{Econometrica}, 61\penalty0 (3):\penalty0 523--545, 1993.
+\newblock \doi{10.2307/2951716}.
+
+\bibitem{Grein}
+Michael Greinecker.
+\newblock Answer to ``{I}ntuition of solution concepts in {N}on-{C}ooperative {G}ames''.
+\newblock Economics Stack Exchange, 19 May 2022.
+\newblock \url{https://economics.stackexchange.com/questions/51487/intuition-of-solution-concepts-in-non-cooperative-games}.
+\newblock Public discussion of the equation reference, not a journal article.
+
+\bibitem{Gros}
+K.~Grosman and A.~Dugar.
+\newblock Dynamic adaptations of the {Nash}--{Shapley} poker model.
+\newblock MAA MathFest 2018 program, abstract, page~49.
+\newblock \url{https://maa.org/wp-content/uploads/2025/02/Mathfest-program18.pdf}.
+
+\bibitem{harfe}
+harfe.
+\newblock fixed-point-theorems-lean4: {K}akutani fixed-point theorem and {B}rouwer fixed-point theorem formalized and proven in {L}ean~4.
+\newblock GitHub repository, first commit 27 June 2025.
+\newblock \url{https://github.com/harfe/fixed-point-theorems-lean4}.
+
+\bibitem{Harsanyi}
+John~C. Harsanyi.
+\newblock Games with randomly disturbed payoffs: A new rationale for mixed-strategy equilibrium points.
+\newblock \emph{International Journal of Game Theory}, 2\penalty0 (1):\penalty0 1--23, 1973.
+\newblock \doi{10.1007/BF01737554}.
+
+\bibitem{HMC}
+Sergiu Hart and Andreu Mas-Colell.
+\newblock A reinforcement procedure leading to correlated equilibrium.
+\newblock In G\'erard Debreu, Wilhelm Neuefeind, and Walter Trockel, editors, \emph{Economics Essays: A Festschrift for Werner Hildenbrand}, pages 181--200. Springer, 2001.
+\newblock \doi{10.1007/978-3-662-04623-4_12}.
+
+\bibitem{Hu}
+Tai-Wei Hu and Mamoru Kaneko.
+\newblock Epistemological bases for {Nash} and rationalizability theories of prediction/decision-making in games.
+\newblock WINPEC Working Paper E2603, Waseda University, 2026.
+\newblock \url{https://www.waseda.jp/fpse/winpec/assets/uploads/2026/04/E2603.pdf}.
+
+\bibitem{Kak}
+Shizuo Kakutani.
+\newblock A generalization of {Brouwer's} fixed point theorem.
+\newblock \emph{Duke Mathematical Journal}, 8\penalty0 (3):\penalty0 457--459, 1941.
+\newblock \doi{10.1215/S0012-7094-41-00838-4}.
+
+\bibitem{Kannai}
+Yakar Kannai.
+\newblock Using oriented volume to prove {Sperner's} lemma.
+\newblock \emph{Economic Theory Bulletin}, 1\penalty0 (1):\penalty0 11--19, 2013.
+\newblock \doi{10.1007/s40505-013-0013-5}.
+
+\bibitem{KN}
+Harold~W. Kuhn and Sylvia Nasar, editors.
+\newblock \emph{The Essential John Nash}.
+\newblock Princeton University Press, 2002.
+\newblock Chapter~6, Non-cooperative games (facsimile of Ph.D. thesis), pages 51--84.
+
+\bibitem{KHS}
+Harold~W. Kuhn, John~C. Harsanyi, Reinhard Selten, J\"orgen~W. Weibull, Eric van Damme, John~F. Nash, Jr., and Peter Hammerstein.
+\newblock The work of {John Nash} in game theory.
+\newblock \emph{Journal of Economic Theory}, 69\penalty0 (1):\penalty0 153--185, 1996.
+\newblock \doi{10.1006/jeth.1996.0042}.
+
+\bibitem{Kuiper}
+Nicolaas~H. Kuiper.
+\newblock A short history of triangulation and related matters.
+\newblock Preprint IHES/M/77/191, Institut des Hautes \'Etudes Scientifiques, 1977.
+\newblock \url{https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/KUIPER/1972-1991/M_77_191/M_77_191_web.pdf}.
+\newblock Published in I.~M. James, editor, \emph{History of Topology}, pages 491--502, Elsevier, 1999.
+
+\bibitem{Leonard}
+Robert~J. Leonard.
+\newblock Reading {Cournot}, reading {Nash}: The creation and stabilisation of the {Nash} equilibrium.
+\newblock \emph{The Economic Journal}, 104\penalty0 (424):\penalty0 492--511, 1994.
+\newblock \doi{10.2307/2234627}.
+
+\bibitem{Lyu}
+Y.~Lyu and K.~Li.
+\newblock Formalizing {Scarf}, {Brouwer}, and {Nash} in {Lean}.
+\newblock Preprint, arXiv:2607.05987, 2026.
+\newblock \url{https://arxiv.org/abs/2607.05987}.
+
+\bibitem{Myerson}
+Roger~B. Myerson.
+\newblock Nash equilibrium and the history of economic theory.
+\newblock \emph{Journal of Economic Literature}, 37\penalty0 (3):\penalty0 1067--1082, 1999.
+\newblock \doi{10.1257/jel.37.3.1067}.
+
+\bibitem{N50}
+John~F. Nash, Jr.
+\newblock Equilibrium points in $n$-person games.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 36\penalty0 (1):\penalty0 48--49, 1950.
+\newblock \doi{10.1073/pnas.36.1.48}.
+
+\bibitem{NT}
+John~F. Nash, Jr.
+\newblock \emph{Non-Cooperative Games}.
+\newblock PhD dissertation, Princeton University, 1950.
+\newblock \url{https://library.princeton.edu/sites/g/files/toruqf6021/files/documents/Non-Cooperative_Games_Nash.pdf}.
+\newblock Page numbers are those printed on the pages; printed pages 5--6, 15, 19 and 21--23 are pages 9--10, 20, 24 and 26--28 of the scan.
+
+\bibitem{N51}
+John Nash.
+\newblock Non-cooperative games.
+\newblock \emph{Annals of Mathematics}, 54\penalty0 (2):\penalty0 286--295, 1951.
+\newblock \doi{10.2307/1969529}.
+
+\bibitem{N53}
+John Nash.
+\newblock Two-person cooperative games.
+\newblock \emph{Econometrica}, 21\penalty0 (1):\penalty0 128--140, 1953.
+\newblock \doi{10.2307/1906951}.
+
+\bibitem{NS}
+John~F. Nash and Lloyd~S. Shapley.
+\newblock A simple three-person poker game.
+\newblock In Harold~W. Kuhn and Albert~W. Tucker, editors, \emph{Contributions to the Theory of Games}, volume~I, Annals of Mathematics Studies~24, pages 105--116. Princeton University Press, 1950.
+\newblock \doi{10.1515/9781400881727-011}.
+
+\bibitem{Ney}
+Abraham Neyman.
+\newblock Continuous selections of {Nash} $\varepsilon$-equilibria: What does continuity cost?
+\newblock Seminar abstract, MAD-Stat seminar, Toulouse School of Economics, 15 October 2026.
+\newblock \url{https://indico.math.cnrs.fr/event/17271/}.
+
+\bibitem{WeSolve}
+Willy Nilsson.
+\newblock Problem: Equilibrium payoffs and security in {Nash} and {Shapley's} three-person poker game.
+\newblock Public problem report, GitHub, We-Solve/research, issue 916, 1 December 2026.
+\newblock \url{https://github.com/We-Solve/research/issues/916}.
+
+\bibitem{OT}
+Daisuke Oyama and Olivier Tercieux.
+\newblock Robust equilibria under non-common priors.
+\newblock \emph{Journal of Economic Theory}, 145\penalty0 (2):\penalty0 752--784, 2010.
+\newblock \doi{10.1016/j.jet.2009.10.009}.
+
+\bibitem{Pearce}
+David~G. Pearce.
+\newblock Rationalizable strategic behavior and the problem of perfection.
+\newblock \emph{Econometrica}, 52\penalty0 (4):\penalty0 1029--1050, 1984.
+\newblock \doi{10.2307/1911197}.
+
+\bibitem{Perchet}
+Vianney Perchet.
+\newblock Internal regret with partial monitoring: Calibration-based optimal algorithms.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 1893--1921, 2011.
+\newblock \url{https://www.jmlr.org/papers/volume12/perchet11a/perchet11a.pdf}.
+
+\bibitem{Rach}
+Shiran Rachmilevitch.
+\newblock Nash's demand game and resource-allocation.
+\newblock \emph{International Journal of Game Theory}, 54\penalty0 (1):\penalty0 article 18, 2025.
+\newblock \doi{10.1007/s00182-025-00941-7}.
+
+\bibitem{Sim}
+{\v{C}}.~{\v{S}}imelis.
+\newblock Equilibrium strategies in a three-person poker game.
+\newblock \emph{Lithuanian Mathematical Journal}, 17\penalty0 (4):\penalty0 572--579, 1977.
+\newblock \doi{10.1007/BF00972283}.
+
+\bibitem{Sturm}
+Bernd Sturmfels.
+\newblock \emph{Solving Systems of Polynomial Equations}.
+\newblock CBMS Regional Conference Series in Mathematics~97. American Mathematical Society, 2002.
+\newblock \doi{10.1090/cbms/097}.
+
+\bibitem{VD}
+Eric van Damme.
+\newblock Strategic equilibrium.
+\newblock In Robert~J. Aumann and Sergiu Hart, editors, \emph{Handbook of Game Theory with Economic Applications}, volume~3, chapter~41, pages 1521--1596. Elsevier, 2002.
+\newblock \doi{10.1016/S1574-0005(02)03004-7}.
+
+\bibitem{Weib}
+J\"orgen~W. Weibull.
+\newblock The mass-action interpretation of {Nash} equilibrium.
+\newblock IUI Working Paper 427, The Industrial Institute for Economic and Social Research, Stockholm, 1994.
+\newblock \url{https://www.econstor.eu/bitstream/10419/95056/1/wp427.pdf}.
+
+\end{thebibliography}
+
+\end{document}

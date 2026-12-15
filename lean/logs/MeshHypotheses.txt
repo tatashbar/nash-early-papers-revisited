@@ -1,0 +1,70 @@
+'Interior.unique_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.expanded_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.ordinary_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.choose_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.star_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.from_brouwer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interior.certified_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@star_clearance : ∀ {I : Type} [inst : Fintype I] {X : Type} [inst_1 : MetricSpace X] [CompactSpace X] (f : X → I → ℝ),
+  Continuous f →
+    ∀ (μ : ℝ),
+      0 < μ →
+        ∃ δ,
+          0 < δ ∧
+            ∀ (x : X) (u : I → X) (A : I → I → ℝ) (z : I → ℝ) (w : X) (b : I → ℝ),
+              (∀ (j : I), dist x (u j) < δ) →
+                dist x w < δ →
+                  (∀ (j i : I), |A j i - f (u j) i| ≤ μ / 8) →
+                    (∀ (i : I), |b i - f w i| ≤ μ / 8) →
+                      (∀ (j : I), 0 ≤ z j) → ∑ j, z j = 1 → (∀ (i : I), μ < ∑ j, z j * A j i) → ∀ (i : I), 0 < b i
+@from_brouwer : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] {X : Type}
+  [inst_3 : MetricSpace X] [CompactSpace X] (f : X → I → ℝ),
+  Continuous f →
+    ∀ (μ : ℝ),
+      0 < μ →
+        ∃ δ,
+          0 < δ ∧
+            ∀ {C V : Type} [inst_5 : Fintype C] (P : Mesh C V I) (loc : V → X) (A B : V → I → ℝ),
+              (∀ (c : C), Function.Injective (P.v c)) →
+                (∀ (c : C) (k : I), ∃! d, d ≠ c ∧ ∀ (j : I), j ≠ k → ∃ l, P.v d l = P.v c j) →
+                  (∀ (c : C) (k : I) (a : C × Equiv.Perm I), Adj P c k a → P.w a.1 * ↑(Equiv.Perm.sign a.2) = -P.w c) →
+                    (∀ (v : V), ∑ i, |A v i| = 1) →
+                      (∀ (v : V), ∑ i, |B v i| = 1) →
+                        (∀ (c : C) (j k : I), dist (loc (P.v c j)) (loc (P.v c k)) < δ) →
+                          (∀ (v : V) (i : I), |A v i - f (loc v) i| ≤ μ / 8) →
+                            (∀ (v : V) (i : I), |B v i - f (loc v) i| ≤ μ / 8) →
+                              ∀ (y : I → ℝ),
+                                ∑ i, y i = 1 →
+                                  (∀ (i : I), μ < y i) →
+                                    (∀ (c : C), Ordinary (dataAt P A c) y) →
+                                      (∀ (c : C), Ordinary (dataAt P B c) y) →
+                                        signed P.w (dataAt P A) y = signed P.w (dataAt P B) y
+@certified_comparison : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Nonempty I] {X : Type}
+  [inst_3 : MetricSpace X] [CompactSpace X] (f : X → I → ℝ),
+  Continuous f →
+    ∀ (μ : ℝ),
+      0 < μ →
+        ∀ (p : I → ℝ),
+          ∑ i, p i = 1 →
+            (∀ (i : I), μ < p i) →
+              ∃ δ,
+                0 < δ ∧
+                  ∀ {C V : Type} [inst_5 : Fintype C] (P : Mesh C V I) (loc : V → X) (A B : V → I → ℝ),
+                    (∀ (c : C), Function.Injective (P.v c)) →
+                      (∀ (c : C) (k : I), ∃! d, d ≠ c ∧ ∀ (j : I), j ≠ k → ∃ l, P.v d l = P.v c j) →
+                        (∀ (c : C) (k : I) (a : C × Equiv.Perm I),
+                            Adj P c k a → P.w a.1 * ↑(Equiv.Perm.sign a.2) = -P.w c) →
+                          (∀ (v : V), ∑ i, |A v i| = 1) →
+                            (∀ (v : V), ∑ i, |B v i| = 1) →
+                              (∀ (c : C) (j k : I), dist (loc (P.v c j)) (loc (P.v c k)) < δ) →
+                                (∀ (v : V) (i : I), |A v i - f (loc v) i| ≤ μ / 8) →
+                                  (∀ (v : V) (i : I), |B v i - f (loc v) i| ≤ μ / 8) →
+                                    ∀ (D : V → I → ℝ),
+                                      ∃ y,
+                                        ∑ i, y i = 1 ∧
+                                          (∀ (i : I), μ < y i) ∧
+                                            (∀ (c : C), Ordinary (dataAt P D c) y) ∧
+                                              (∀ (c : C), Ordinary (dataAt P A c) y) ∧
+                                                (∀ (c : C), Ordinary (dataAt P B c) y) ∧
+                                                  signed P.w (dataAt P A) y = signed P.w (dataAt P B) y

@@ -1,0 +1,8 @@
+'Forecast.weak_iff_NE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forecast.best_iff_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forecast.weak_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forecast.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOne.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOne.all_indifferent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOne.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrintedOne.tie_break' depends on axioms: [propext, Classical.choice, Quot.sound]

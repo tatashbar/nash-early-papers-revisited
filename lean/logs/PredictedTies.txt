@@ -1,0 +1,4 @@
+'Origin.exact_optimal_iff_NE' does not depend on any axioms
+'Origin.optimal_everywhere' does not depend on any axioms
+'Origin.agreement_iff_eq' does not depend on any axioms
+'Origin.tied_iff_eq' does not depend on any axioms

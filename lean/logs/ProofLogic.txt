@@ -1,0 +1,6 @@
+'ProofLogic.simultaneous_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLogic.closed_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLogic.least_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLogic.fixed_to_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLogic.fixed_to_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLogic.thesis_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

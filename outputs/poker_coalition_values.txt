@@ -1,0 +1,6 @@
+Sole opponent 1, exact value -1/6. Both coalition variants certified.
+Deal LLH can yield PPBPP or PPBPB
+Sole opponent 2, exact value -5/44. Both coalition variants certified.
+Deal HLL can yield BPP or BPB
+Sole opponent 3, exact value 1/32. Both coalition variants certified.
+Deal LHL can yield PBPP or PBPB

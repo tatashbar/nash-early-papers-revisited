@@ -1,0 +1,7 @@
+Player 1 lower 65536 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 4096
+Player 1 upper 256 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 144
+Player 2 lower 65536 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 768
+Player 2 upper 256 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 24
+Player 3 lower 65536 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 5504
+Player 3 upper 256 plans, coefficient minima [0, 0, 0, 0, 0] , identical ties 16
+Exact security bounds agree for every ante >= 4 times the bet.

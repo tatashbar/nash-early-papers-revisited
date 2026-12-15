@@ -1,0 +1,32 @@
+Two-player example: 1/3 -> 2/3 -> 1/3. Regret 1 at both points.
+k=3, actions per player=10, payoff entries=300
+  Pr(bit 1): 1/3 -> 2/3 -> 1/3. Regret=1/5 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=1/10, simultaneous gain=0.
+k=4, actions per player=12, payoff entries=432
+  Pr(bit 1): 1/4 -> 3/4 -> 1/4. Regret=1/3 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=2/9, simultaneous gain=0.
+k=5, actions per player=14, payoff entries=588
+  Pr(bit 1): 1/5 -> 4/5 -> 1/5. Regret=3/7 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=9/28, simultaneous gain=0.
+k=8, actions per player=20, payoff entries=1200
+  Pr(bit 1): 1/8 -> 7/8 -> 1/8. Regret=3/5 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=18/35, simultaneous gain=0.
+k=12, actions per player=28, payoff entries=2352
+  Pr(bit 1): 1/12 -> 11/12 -> 1/12. Regret=5/7 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=50/77, simultaneous gain=0.
+k=18, actions per player=40, payoff entries=4800
+  Pr(bit 1): 1/18 -> 17/18 -> 1/18. Regret=4/5 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=64/85, simultaneous gain=0.
+k=38, actions per player=80, payoff entries=19200
+  Pr(bit 1): 1/38 -> 37/38 -> 1/38. Regret=9/10 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=162/185, simultaneous gain=0.
+k=98, actions per player=200, payoff entries=120000
+  Pr(bit 1): 1/98 -> 97/98 -> 1/98. Regret=24/25 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=2304/2425, simultaneous gain=0.
+k=198, actions per player=400, payoff entries=480000
+  Pr(bit 1): 1/198 -> 197/198 -> 1/198. Regret=49/50 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=4802/4925, simultaneous gain=0.
+k=398, actions per player=800, payoff entries=1920000
+  Pr(bit 1): 1/398 -> 397/398 -> 1/398. Regret=99/100 in both states.
+  All roles: fixed at 1/2, gain if one alone updates=9801/9925, simultaneous gain=0.
+All exact cycle and fixed-point checks passed.

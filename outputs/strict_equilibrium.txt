@@ -1,0 +1,13 @@
+Row H beliefs 103/200 19/40 1/100 strict margin 1/10000
+Row T beliefs 19/40 103/200 1/100 strict margin 1/10000
+Row S beliefs 99/200 99/200 1/100 strict margin 199/10000
+Column H beliefs 19/40 103/200 1/100 strict margin 1/10000
+Column T beliefs 103/200 19/40 1/100 strict margin 1/10000
+Column S beliefs 99/200 99/200 1/100 strict margin 199/10000
+d 1/100 probability both S 1/10000 distance from Nash 9999/10000
+Payoff 495199/1000000 best fixed payoff 5149/10000 actual regret 19701/1000000
+Optimism 99/5000 subjective information value 99/1000000
+Each subjective prior versus actual TV 99/5000
+TV between subjective priors 99/2500
+Threshold logic checked on all 16 binary support patterns.
+All 1000 rational d=1/k cases passed, k=6..1005.

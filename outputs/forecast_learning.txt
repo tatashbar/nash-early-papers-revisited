@@ -1,0 +1,11 @@
+Nash Example 1: 4356 profiles. Forecast 9/16 7/17 values -5/17 1/2 max Column gain at (a,alpha) 7
+Strict profiles and identical histories: 19 prices, 18 profiles per price.
+Minimax information cost: 152 price/horizon cases, all first-test dates.
+Reward to Test under prior: 11/40 optimistic incremental value: -9/80
+Discounted information bound: 3000 cases, loss at n=1003 = 1000/1003
+Full monitoring 1 observations, minimax error 1/4
+Full monitoring 4 observations, minimax error 5/32
+Full monitoring 9 observations, minimax error 6413/131072
+Full monitoring 20 observations, minimax error 611828695/68719476736
+Mean-zero and second-moment identities: 5500 conditional cases.
+Exact tests passed. See written arguments for limits and unrestricted claims.

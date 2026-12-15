@@ -1,0 +1,25 @@
+{
+  "title": "Nash's Early Papers Revisited: Existence, Poker, and What an Equilibrium Forecast Assumes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-15",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>A Nash equilibrium identifies strategies that are mutually optimal. How much does that tell us about the choices people will make, or the payoffs they can guarantee? This note examines Nash's three early existence arguments, conducts sixteen strategic tests and reconstructs the three-person poker calculations of Nash and Shapley. The three existence arguments are correct. The original texts contain a few printed slips that do not affect them: a reversed dominance comparison, cross-references in the 1951 article left stale when the dissertation's equations were renumbered and a payoff formula inconsistent with conservation of chips. In the poker game with an ante of at least four bets, all three players break even in the always-bet equilibrium, yet two of them cannot guarantee that outcome against coordinated opponents. For one of these two this was reported earlier; we give the exact security levels of both.</p><p>A simple observation concerns the information contained in an equilibrium forecast. When a game's unique equilibrium uses every action, any choice is optimal against the forecast. Requiring the predicted payoff ties to hold against actual play, however, identifies the forecast exactly. Nash's population argument assumes that experience teaches participants the returns to all their actions. We show why a rational player may decline to acquire this information and give a sampling rule that recovers those returns under explicit stability conditions. We also derive sharp bounds on the probability of exact balance when players randomize independently with probabilities of bounded spread, and on the smallest total-variation step of Nash's fixed-point map for one player, with payoffs scaled to [0,1], at a given incentive to deviate.</p><p>Limits: the printed slips do not affect Nash's theorems; the exact security levels are for antes of at least four bets; the two bounds and the selection proposition are proved in the text and are not formalized; for six rows of the table of strategic tests the programs only restate the arithmetic of the example. The note, its programs with saved outputs, sixteen Lean files and four written proofs are in the repository. The modeling work in this note was carried out by the author with the use of an AI system, Astra 6.2 (OpenAI), under the author's direction and step-by-step guidance. Not yet peer reviewed.</p>",
+  "keywords": [
+    "Nash equilibrium",
+    "strategic prediction",
+    "learning in games",
+    "identification",
+    "fixed points",
+    "three-person poker"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

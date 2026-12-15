@@ -1,0 +1,8 @@
+All nine outcomes pass the sum identity and the zero-action guarantee.
+Row has strict replies (-1, 0, 1) against (-1, 0, 1)
+  Augmented rank 2 of 3. Null direction (1, -2, 1).
+  1001 exact grid checks pass for returns (-2, 0, -1) and TV = t.
+Column has strict replies (1, 0, -1) against (-1, 0, 1)
+  Augmented rank 2 of 3. Null direction (1, -2, 1).
+  1001 exact grid checks pass for returns (-2, 0, -1) and TV = t.
+Binary-opponents example has rank 3 of 4 and disjoint equal-return laws.

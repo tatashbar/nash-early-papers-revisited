@@ -1,0 +1,13 @@
+seven.csv: 128 pure profiles, no unilateral pure ties.
+  X difference coefficients from constant upward: 1, 0, -6, 0, 12, 0, -8
+  15625 auxiliary sign patterns, covering 729 auxiliary supports.
+  Including X: 2187 support types, only the all-threshold auxiliary case survives.
+  Indifference Jacobian rank 6/7. Null vector (2,1,1,1,1,1,1).
+  All 14 pure returns checked against independent opponents.
+five.csv: 32 pure profiles, no unilateral pure ties.
+  X difference coefficients from constant upward: -5/8, 0, 2, 0, -2
+  625 auxiliary sign patterns, covering 81 auxiliary supports.
+  Including X: 243 support types, only the all-threshold auxiliary case survives.
+  X payoff for - and +: 193/256 63/256
+  All 10 pure returns checked against independent opponents.
+Both exact games verified.
