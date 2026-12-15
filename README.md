@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 15 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25253437 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25253438 .
+
 ## What this is
 
 A note (`paper/nash_early_papers_revisited.pdf`, with its LaTeX source), the programs behind its computations
