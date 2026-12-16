@@ -58,7 +58,7 @@ reference list is written out in the source, so no bibliography program is neede
 ## How this work was carried out
 
 The modeling work in this note was carried out by the author with the use of an AI system, Astra 6.2 (OpenAI),
-under the author's direction and step-by-step guidance; see the section of that name in the note. The author is
+under the author's direction and step-by-step guidance; see the section of that name in the note. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The author is
 responsible for the content and for any errors.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
